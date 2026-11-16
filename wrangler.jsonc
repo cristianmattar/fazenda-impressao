@@ -7,6 +7,9 @@
   // Publica direto no domínio raiz. Exige o domínio ativo na conta da Cloudflare acima.
   // O www não entra aqui: ele é redirecionado para a raiz por uma Redirect Rule no painel.
   "routes": [{ "pattern": "fazendadeimpressao.com.br", "custom_domain": true }],
+  // Sem endereço *.workers.dev nem URLs de preview: o site só existe no domínio (evita conteúdo duplicado no Google).
+  "workers_dev": false,
+  "preview_urls": false,
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
