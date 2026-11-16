@@ -4,6 +4,9 @@
   // Conta da empresa na Cloudflare: garante que o deploy vá para ela, e não para a conta pessoal de quem está logado.
   "account_id": "7dcf23a22f0ea43abd75f6f87e5ed1f3",
   "main": "src/worker.ts",
+  // Publica direto no domínio raiz. Exige o domínio ativo na conta da Cloudflare acima.
+  // O www não entra aqui: ele é redirecionado para a raiz por uma Redirect Rule no painel.
+  "routes": [{ "pattern": "fazendadeimpressao.com.br", "custom_domain": true }],
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
