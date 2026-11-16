@@ -185,16 +185,44 @@ footer{background:var(--paper-2)}
 .foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px;font-weight:500;color:var(--ink);align-items:flex-start}
 .copy{padding-bottom:32px;font-size:14px;color:var(--soft)}
 
+/* faixa de integrações: abaixo de 1000px vira grade, com o rótulo na linha de cima e os nomes alinhados */
+@media (max-width:1000px){
+  .partners{display:grid;grid-template-columns:repeat(6,max-content);gap:6px 28px}
+  .partners span{grid-column:1/-1}
+  .partners b{font-size:20px}
+}
 @media (max-width:900px){
   .join-side{position:static}
   }
 @media (max-width:640px){
+  /* cabeçalho: só a marca; a seção "Por onde você entra" e o rodapé já levam a cada público */
+  .nav{padding-block:18px 8px}
+  .nav-links{display:none}
+  .brand{font-size:22px}
   .hero{padding-block:16px 40px}
   .hero-photo{max-height:420px}
+  .partners{grid-template-columns:repeat(3,max-content);gap:6px 20px}
+  .partners b{font-size:19px}
+  /* ritmo vertical menor no celular */
+  .paths{padding-block:40px 48px}
+  .split{padding-block:48px}
+  .benefits{padding-bottom:48px}
+  .join .wrap{padding-block:40px}
+  .marcas-img,.dark-photo{aspect-ratio:4/3}
   .paths h2,.split h2,.como-head h2{font-size:32px}
   .join h2{font-size:34px}
-  .panel{padding:20px}
+  .panel{padding:16px}
+  .tab{font-size:14px;padding:12px 4px}
   .faq-list summary{font-size:19px}
+  /* espaço para o botão do WhatsApp não cobrir o fim do rodapé */
+  .copy{padding-bottom:96px}
+}
+/* alvos de toque de pelo menos 44px em telas de toque */
+@media (pointer:coarse){
+  .link,.path .link{padding-block:10px}
+  .foot nav a{padding-block:9px}
+  .nav-links a{padding-block:9px}
+  .field input{padding-block:11px}
 }
 /* whatsapp flutuante */
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform 160ms ease-out}
