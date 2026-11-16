@@ -20,10 +20,11 @@
 <meta property="og:image:alt" content="Cinco pessoas vestindo camisetas e moletons com estampas digitais em verde, roxo e amarelo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/work-sans-latin.woff2) format('woff2')}
 /* Layout: página editorial em papel, uma cor de acento, fotos reais, ícones de linha, linhas finas, sem cartões arredondados. */
 :root{
   --paper:#FFFFFF;
@@ -170,6 +171,8 @@ legend{padding:0;margin-bottom:8px;font-size:15px;font-weight:600}
 .hint{font-size:14px;color:var(--soft);flex:1 1 220px}
 .intro{font-size:17px;color:var(--muted)}
 .done{flex-basis:100%;font-size:15px;color:var(--ink);border-top:1px solid var(--rule);padding-top:12px}
+.done.erro{color:#A4161A;border-top-color:#A4161A}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .consent{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.5;color:var(--muted);cursor:pointer}
 .consent input{margin:3px 0 0;width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
 .consent a{color:var(--accent);text-decoration:underline}
@@ -434,75 +437,76 @@ footer{background:var(--paper-2)}
 
       <form id="form-marca" data-panel="marca">
         <div class="row2">
-          <label class="field" for="m-nome"><span>Seu nome</span><input id="m-nome" name="nome" type="text" placeholder="Nome e sobrenome" autocomplete="name"></label>
-          <label class="field" for="m-email"><span>E-mail</span><input id="m-email" name="email" type="email" placeholder="voce@suamarca.com.br" autocomplete="email"></label>
+          <label class="field" for="m-nome"><span>Seu nome</span><input id="m-nome" name="nome" type="text" placeholder="Nome e sobrenome" autocomplete="name" required></label>
+          <label class="field" for="m-email"><span>E-mail</span><input id="m-email" name="email" type="email" placeholder="voce@suamarca.com.br" autocomplete="email" required></label>
           <label class="field" for="m-zap"><span>WhatsApp (opcional)</span><input id="m-zap" name="whatsapp" type="tel" placeholder="(11) 90000-0000" autocomplete="tel"></label>
-          <label class="field" for="m-cidade"><span>Cidade e estado</span><input id="m-cidade" name="cidade" type="text" placeholder="São Paulo, SP"></label>
+          <label class="field" for="m-cidade"><span>Cidade e estado</span><input id="m-cidade" name="cidade" type="text" placeholder="São Paulo, SP" required></label>
         </div>
         <div class="grid2">
         <fieldset>
           <legend>O que você quer produzir?</legend>
           <div class="chips">
-            <label class="chip" for="m-peca-1"><input id="m-peca-1" type="checkbox" name="peca" value="camisetas">Camisetas</label>
-            <label class="chip" for="m-peca-2"><input id="m-peca-2" type="checkbox" name="peca" value="moletons">Moletons</label>
-            <label class="chip" for="m-peca-3"><input id="m-peca-3" type="checkbox" name="peca" value="polos">Polos</label>
-            <label class="chip" for="m-peca-4"><input id="m-peca-4" type="checkbox" name="peca" value="vestidos">Vestidos</label>
-            <label class="chip" for="m-peca-5"><input id="m-peca-5" type="checkbox" name="peca" value="outras">Outras peças</label>
+            <label class="chip" for="m-peca-1"><input id="m-peca-1" type="checkbox" name="peca" value="Camisetas">Camisetas</label>
+            <label class="chip" for="m-peca-2"><input id="m-peca-2" type="checkbox" name="peca" value="Moletons">Moletons</label>
+            <label class="chip" for="m-peca-3"><input id="m-peca-3" type="checkbox" name="peca" value="Polos">Polos</label>
+            <label class="chip" for="m-peca-4"><input id="m-peca-4" type="checkbox" name="peca" value="Vestidos">Vestidos</label>
+            <label class="chip" for="m-peca-5"><input id="m-peca-5" type="checkbox" name="peca" value="Outras peças">Outras peças</label>
           </div>
         </fieldset>
         <fieldset>
           <legend>Quantidade estimada de peças por pedido</legend>
           <div class="chips">
-            <label class="chip" for="m-vol-1"><input id="m-vol-1" type="radio" name="volume" value="ate-50">Até 50</label>
-            <label class="chip" for="m-vol-2"><input id="m-vol-2" type="radio" name="volume" value="50-300">De 50 a 300</label>
-            <label class="chip" for="m-vol-3"><input id="m-vol-3" type="radio" name="volume" value="300-mais">Mais de 300</label>
-            <label class="chip" for="m-vol-4"><input id="m-vol-4" type="radio" name="volume" value="nao-sei">Ainda não sei</label>
+            <label class="chip" for="m-vol-1"><input id="m-vol-1" type="radio" name="volume" value="Até 50">Até 50</label>
+            <label class="chip" for="m-vol-2"><input id="m-vol-2" type="radio" name="volume" value="De 50 a 300">De 50 a 300</label>
+            <label class="chip" for="m-vol-3"><input id="m-vol-3" type="radio" name="volume" value="Mais de 300">Mais de 300</label>
+            <label class="chip" for="m-vol-4"><input id="m-vol-4" type="radio" name="volume" value="Ainda não sei">Ainda não sei</label>
           </div>
         </fieldset>
         <fieldset>
           <legend>Você já tem a arte pronta?</legend>
           <div class="chips">
-            <label class="chip" for="m-arte-1"><input id="m-arte-1" type="radio" name="arte" value="sim">Sim</label>
-            <label class="chip" for="m-arte-2"><input id="m-arte-2" type="radio" name="arte" value="criando">Em criação</label>
-            <label class="chip" for="m-arte-3"><input id="m-arte-3" type="radio" name="arte" value="ajuda">Preciso de ajuda com a arte</label>
+            <label class="chip" for="m-arte-1"><input id="m-arte-1" type="radio" name="arte" value="Sim">Sim</label>
+            <label class="chip" for="m-arte-2"><input id="m-arte-2" type="radio" name="arte" value="Em criação">Em criação</label>
+            <label class="chip" for="m-arte-3"><input id="m-arte-3" type="radio" name="arte" value="Preciso de ajuda com a arte">Preciso de ajuda com a arte</label>
           </div>
         </fieldset>
         <fieldset>
           <legend>Onde você vende ou pretende vender?</legend>
           <div class="chips">
-            <label class="chip" for="m-canal-1"><input id="m-canal-1" type="checkbox" name="canal" value="loja">Loja própria</label>
-            <label class="chip" for="m-canal-2"><input id="m-canal-2" type="checkbox" name="canal" value="instagram">Instagram</label>
-            <label class="chip" for="m-canal-3"><input id="m-canal-3" type="checkbox" name="canal" value="tiktok">TikTok Shop</label>
-            <label class="chip" for="m-canal-4"><input id="m-canal-4" type="checkbox" name="canal" value="marketplaces">Marketplaces</label>
-            <label class="chip" for="m-canal-5"><input id="m-canal-5" type="checkbox" name="canal" value="feiras">Feiras e eventos</label>
+            <label class="chip" for="m-canal-1"><input id="m-canal-1" type="checkbox" name="canal" value="Loja própria">Loja própria</label>
+            <label class="chip" for="m-canal-2"><input id="m-canal-2" type="checkbox" name="canal" value="Instagram">Instagram</label>
+            <label class="chip" for="m-canal-3"><input id="m-canal-3" type="checkbox" name="canal" value="TikTok Shop">TikTok Shop</label>
+            <label class="chip" for="m-canal-4"><input id="m-canal-4" type="checkbox" name="canal" value="Marketplaces">Marketplaces</label>
+            <label class="chip" for="m-canal-5"><input id="m-canal-5" type="checkbox" name="canal" value="Feiras e eventos">Feiras e eventos</label>
           </div>
         </fieldset>
         </div>
+        <div class="hp" aria-hidden="true"><label>Site<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent" for="m-lgpd"><input id="m-lgpd" type="checkbox" name="consentimento" value="sim" required><span>Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o envio do meu pedido e dos meus dados de contato às fazendas da rede, para que elas me enviem propostas. Estou ciente de que os dados serão tratados pela Kornit Digital Ltd, em Israel.</span></label>
         <div class="submit">
           <button class="btn" type="submit">Enviar meu pedido</button>
           <div class="hint">Seu pedido segue para as fazendas da rede, e as propostas chegam por e-mail ou WhatsApp.</div>
-          <div class="done" hidden>Esta é uma prévia do formulário. Nenhuma resposta foi enviada.</div>
+          <div class="done" role="status" aria-live="polite" hidden></div>
         </div>
       </form>
 
       <form id="form-fazenda" data-panel="fazenda" hidden>
         <div class="row2">
-          <label class="field" for="f-nome"><span>Nome da fazenda ou da empresa</span><input id="f-nome" name="empresa" type="text" placeholder="Nome fantasia" autocomplete="organization"></label>
-          <label class="field" for="f-cidade"><span>Cidade e estado</span><input id="f-cidade" name="cidade" type="text" placeholder="Americana, SP"></label>
-          <label class="field" for="f-email"><span>E-mail</span><input id="f-email" name="email" type="email" placeholder="contato@suafazenda.com.br" autocomplete="email"></label>
-          <label class="field" for="f-zap"><span>WhatsApp</span><input id="f-zap" name="whatsapp" type="tel" placeholder="(11) 90000-0000" autocomplete="tel"></label>
+          <label class="field" for="f-nome"><span>Nome da fazenda ou da empresa</span><input id="f-nome" name="empresa" type="text" placeholder="Nome fantasia" autocomplete="organization" required></label>
+          <label class="field" for="f-cidade"><span>Cidade e estado</span><input id="f-cidade" name="cidade" type="text" placeholder="Americana, SP" required></label>
+          <label class="field" for="f-email"><span>E-mail</span><input id="f-email" name="email" type="email" placeholder="contato@suafazenda.com.br" autocomplete="email" required></label>
+          <label class="field" for="f-zap"><span>WhatsApp</span><input id="f-zap" name="whatsapp" type="tel" placeholder="(11) 90000-0000" autocomplete="tel" required></label>
         </div>
         <div class="grid2">
         <fieldset>
           <legend>Quais equipamentos a fazenda possui?</legend>
           <div class="chips">
-            <label class="chip" for="f-eq-1"><input id="f-eq-1" type="checkbox" name="equip" value="kornit">Kornit</label>
-            <label class="chip" for="f-eq-2"><input id="f-eq-2" type="checkbox" name="equip" value="dtg">Outra impressora DTG</label>
-            <label class="chip" for="f-eq-3"><input id="f-eq-3" type="checkbox" name="equip" value="dtf">DTF</label>
-            <label class="chip" for="f-eq-4"><input id="f-eq-4" type="checkbox" name="equip" value="bordado">Bordado</label>
-            <label class="chip" for="f-eq-5"><input id="f-eq-5" type="checkbox" name="equip" value="sublimacao">Sublimação</label>
-            <label class="chip" for="f-eq-6"><input id="f-eq-6" type="checkbox" name="equip" value="outros">Outros</label>
+            <label class="chip" for="f-eq-1"><input id="f-eq-1" type="checkbox" name="equip" value="Kornit">Kornit</label>
+            <label class="chip" for="f-eq-2"><input id="f-eq-2" type="checkbox" name="equip" value="Outra impressora DTG">Outra impressora DTG</label>
+            <label class="chip" for="f-eq-3"><input id="f-eq-3" type="checkbox" name="equip" value="DTF">DTF</label>
+            <label class="chip" for="f-eq-4"><input id="f-eq-4" type="checkbox" name="equip" value="Bordado">Bordado</label>
+            <label class="chip" for="f-eq-5"><input id="f-eq-5" type="checkbox" name="equip" value="Sublimação">Sublimação</label>
+            <label class="chip" for="f-eq-6"><input id="f-eq-6" type="checkbox" name="equip" value="Outros">Outros</label>
           </div>
         </fieldset>
         <div style="display:flex;flex-direction:column;gap:24px">
@@ -510,32 +514,34 @@ footer{background:var(--paper-2)}
         <fieldset>
           <legend>Você emite nota fiscal?</legend>
           <div class="chips">
-            <label class="chip" for="f-nf-1"><input id="f-nf-1" type="radio" name="nota" value="sim">Sim</label>
-            <label class="chip" for="f-nf-2"><input id="f-nf-2" type="radio" name="nota" value="nao">Não</label>
+            <label class="chip" for="f-nf-1"><input id="f-nf-1" type="radio" name="nota" value="Sim">Sim</label>
+            <label class="chip" for="f-nf-2"><input id="f-nf-2" type="radio" name="nota" value="Não">Não</label>
           </div>
         </fieldset>
         </div>
         </div>
+        <div class="hp" aria-hidden="true"><label>Site<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent" for="f-lgpd"><input id="f-lgpd" type="checkbox" name="consentimento" value="sim" required><span>Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o uso dos dados da fazenda para o cadastro na rede e para o contato sobre pedidos de marcas. Estou ciente de que os dados serão tratados pela Kornit Digital Ltd, em Israel.</span></label>
         <div class="submit">
           <button class="btn" type="submit">Enviar o cadastro da fazenda</button>
           <div class="hint">Entraremos em contato para conhecer os seus equipamentos.</div>
-          <div class="done" hidden>Esta é uma prévia do formulário. Nenhuma resposta foi enviada.</div>
+          <div class="done" role="status" aria-live="polite" hidden></div>
         </div>
       </form>
 
       <form id="form-designer" data-panel="designer" hidden>
         <p class="intro">O espaço para designers está em preparação. Deixe seus dados para ser avisado na abertura.</p>
         <div class="row2">
-          <label class="field" for="d-nome"><span>Seu nome</span><input id="d-nome" name="nome" type="text" placeholder="Nome e sobrenome" autocomplete="name"></label>
-          <label class="field" for="d-email"><span>E-mail</span><input id="d-email" name="email" type="email" placeholder="voce@email.com.br" autocomplete="email"></label>
+          <label class="field" for="d-nome"><span>Seu nome</span><input id="d-nome" name="nome" type="text" placeholder="Nome e sobrenome" autocomplete="name" required></label>
+          <label class="field" for="d-email"><span>E-mail</span><input id="d-email" name="email" type="email" placeholder="voce@email.com.br" autocomplete="email" required></label>
         </div>
         <label class="field" for="d-link"><span>Link do seu portfólio</span><input id="d-link" name="portfolio" type="url" placeholder="Behance, Instagram ou site"></label>
+        <div class="hp" aria-hidden="true"><label>Site<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent" for="d-lgpd"><input id="d-lgpd" type="checkbox" name="consentimento" value="sim" required><span>Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o uso do meu nome e e-mail para receber o aviso de abertura do espaço para designers. Estou ciente de que os dados serão tratados pela Kornit Digital Ltd, em Israel.</span></label>
         <div class="submit">
           <button class="btn" type="submit">Entrar na lista de espera</button>
           <div class="hint">Sem compromisso. Você receberá apenas o aviso de abertura.</div>
-          <div class="done" hidden>Esta é uma prévia do formulário. Nenhuma resposta foi enviada.</div>
+          <div class="done" role="status" aria-live="polite" hidden></div>
         </div>
       </form>
     </div>
@@ -599,11 +605,39 @@ footer{background:var(--paper-2)}
   document.querySelectorAll('[data-role]').forEach(function (el) {
     el.addEventListener('click', function () { setRole(el.getAttribute('data-role')); });
   });
+  var inicio = Date.now();
+  var erroConexao = 'Não foi possível enviar porque a conexão falhou. Verifique a sua internet e tente novamente.';
+  var erroServidor = 'Não foi possível enviar agora por um problema no servidor. Tente novamente em alguns minutos ou escreva para Israel.Kenan@kornit.com.';
   forms.forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      var btn = f.querySelector('button[type="submit"]');
       var done = f.querySelector('.done');
-      if (done) done.hidden = false;
+      var rotulo = btn.textContent;
+      var dados = new FormData(f);
+      dados.append('perfil', f.getAttribute('data-panel'));
+      dados.append('t', String(Date.now() - inicio));
+      function mostrar(msg, erro) {
+        done.textContent = msg;
+        done.classList.toggle('erro', erro);
+        done.hidden = false;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      done.hidden = true;
+      fetch('/api/contato', { method: 'POST', body: dados, headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          return r.json().catch(function () { return { ok: false, mensagem: erroServidor }; });
+        })
+        .then(function (res) {
+          if (res.ok) f.reset();
+          mostrar(res.mensagem || erroServidor, !res.ok);
+        })
+        .catch(function () { mostrar(erroConexao, true); })
+        .then(function () {
+          btn.disabled = false;
+          btn.textContent = rotulo;
+        });
     });
   });
 })();

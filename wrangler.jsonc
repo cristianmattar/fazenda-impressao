@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fazenda-de-impressao",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Só /api/* passa pelo Worker; o resto é servido direto como arquivo estático.
+    "run_worker_first": ["/api/*"]
+  },
+  // Valores públicos. A chave do Resend é segredo: `npx wrangler secret put RESEND_API_KEY`.
+  "vars": {
+    "FROM_EMAIL": "contato@fazendadeimpressao.com.br",
+    "FROM_NAME": "Fazenda de Impressão",
+    "TO_EMAIL": "Israel.Kenan@kornit.com"
+  },
+  "observability": { "enabled": true }
+}

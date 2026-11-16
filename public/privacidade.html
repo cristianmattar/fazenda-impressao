@@ -9,10 +9,11 @@
 <link rel="canonical" href="https://fazendadeimpressao.com.br/privacidade.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23243B8F'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/work-sans-latin.woff2) format('woff2')}
 :root{
   --paper:#FFFFFF;
   --paper-2:#EDEDEB;
@@ -85,7 +86,7 @@ footer{background:var(--paper-2)}
     </tbody>
   </table>
   </div>
-  <p>Além disso, o servidor de hospedagem registra automaticamente dados técnicos de acesso, como endereço IP, data e hora, página acessada e tipo de navegador. Esses registros são usados para segurança e funcionamento do site.</p>
+  <p>Além disso, a infraestrutura de hospedagem registra automaticamente dados técnicos de acesso, como endereço IP, data e hora, página acessada e tipo de navegador. Esses registros são usados para segurança e funcionamento do site.</p>
   <p>Este site não usa cookies de publicidade nem ferramentas de rastreamento. Se isso mudar, esta política será atualizada e pediremos o seu consentimento antes de usar esses recursos.</p>
 
   <h2>3. Para que usamos os seus dados</h2>
@@ -108,11 +109,10 @@ footer{background:var(--paper-2)}
   <h2>5. Com quem compartilhamos</h2>
   <ul>
     <li><strong>Fazendas da rede:</strong> quando uma marca envia um pedido, os dados do pedido e os dados de contato informados são encaminhados às fazendas da rede para que elas possam enviar propostas. Cada fazenda é uma empresa independente e responde pelo uso que faz desses dados a partir do contato com a marca.</li>
-    <li><strong>Prestadores de serviço:</strong> empresas que nos ajudam a operar o site, como a hospedagem (Hostinger) e o serviço de e-mail, que tratam os dados apenas para prestar o serviço contratado.</li>
-    <li><strong>Google Fonts:</strong> o site carrega fontes dos servidores do Google, que recebe o endereço IP do seu navegador para entregar os arquivos.</li>
+    <li><strong>Prestadores de serviço:</strong> empresas que nos ajudam a operar o site e tratam os dados apenas para prestar o serviço contratado: a Cloudflare, que hospeda o site e protege contra ataques, e a Resend, que envia os e-mails com os dados dos formulários.</li>
     <li><strong>Autoridades públicas:</strong> quando houver obrigação legal ou ordem judicial.</li>
   </ul>
-  <p><strong>Transferência internacional.</strong> Como a Kornit Digital Ltd tem sede em Israel, os dados enviados pelos formulários são transferidos e tratados fora do Brasil. Essa transferência é feita com o seu consentimento específico, dado na caixa de autorização do formulário, conforme o artigo 33, inciso VIII, da LGPD. Alguns prestadores de serviço também podem armazenar dados em servidores fora do Brasil, sempre nos termos do artigo 33.</p>
+  <p><strong>Transferência internacional.</strong> Como a Kornit Digital Ltd tem sede em Israel, os dados enviados pelos formulários são transferidos e tratados fora do Brasil. Essa transferência é feita com o seu consentimento específico, dado na caixa de autorização do formulário, conforme o artigo 33, inciso VIII, da LGPD. A Cloudflare e a Resend também podem tratar dados em servidores fora do Brasil, inclusive nos Estados Unidos, sempre nos termos do artigo 33.</p>
 
   <h2>6. Por quanto tempo guardamos</h2>
   <ul>

@@ -1,0 +1,2 @@
+# Copie para .dev.vars para testar o envio localmente com `npm run dev`.
+RESEND_API_KEY=re_sua_chave_aqui
