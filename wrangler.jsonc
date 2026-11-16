@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fazenda-de-impressao",
+  // Conta da empresa na Cloudflare: garante que o deploy vá para ela, e não para a conta pessoal de quem está logado.
+  "account_id": "7dcf23a22f0ea43abd75f6f87e5ed1f3",
   "main": "src/worker.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
