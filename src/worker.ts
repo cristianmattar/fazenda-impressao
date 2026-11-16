@@ -17,15 +17,18 @@ export interface Env {
 }
 
 const VERSAO_POLITICA = '16/11/2026';
-const CONTATO_FALLBACK = 'Israel.Kenan@kornit.com';
+const CONTATO_FALLBACK = 'israel.kenan@kornit.com';
+const WHATSAPP = '(11) 93382-4455';
 const RESEND_URL = 'https://api.resend.com/emails';
 const TEMPO_MINIMO_MS = 3000;
 const TAMANHO_MAXIMO_CAMPO = 500;
 const TAMANHO_MAXIMO_CORPO = 16 * 1024;
 
 const ERRO_SERVIDOR =
-  'Não foi possível enviar agora por um problema no servidor. Tente novamente em alguns minutos ou escreva para ' +
+  'Não foi possível enviar agora por um problema no servidor. Tente novamente em alguns minutos, escreva para ' +
   CONTATO_FALLBACK +
+  ' ou fale conosco pelo WhatsApp ' +
+  WHATSAPP +
   '.';
 
 type Campo = { rotulo: string; obrigatorio: boolean };

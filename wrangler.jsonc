@@ -22,7 +22,7 @@
   "vars": {
     "FROM_EMAIL": "contato@fazendadeimpressao.com.br",
     "FROM_NAME": "Fazenda de Impressão",
-    "TO_EMAIL": "Israel.Kenan@kornit.com"
+    "TO_EMAIL": "israel.kenan@kornit.com"
   },
   "observability": { "enabled": true }
 }
