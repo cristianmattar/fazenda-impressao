@@ -15,9 +15,14 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Só /api/* passa pelo Worker; o resto é servido direto como arquivo estático.
-    "run_worker_first": ["/api/*"]
+    // Só /api/*, /midia/* e /catalogo/* passam pelo Worker; o resto é servido direto como arquivo estático.
+    // Em /catalogo/* o Worker só age nas páginas de equipamento e repassa os arquivos aos estáticos.
+    "run_worker_first": ["/api/*", "/midia/*", "/catalogo/*"]
   },
+  // Vídeos e PDFs do catálogo (/catalogo/). Ficam no R2 porque passam do limite de 25 MiB
+  // por arquivo dos static assets. Criar uma vez: `npx wrangler r2 bucket create fazenda-catalogo-midia`.
+  // Enviar os arquivos: `npm run midia:upload` (ver scripts/midia-upload.sh).
+  "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "fazenda-catalogo-midia" }],
   // Valores públicos. A chave do Resend é segredo: `npx wrangler secret put RESEND_API_KEY`.
   "vars": {
     "FROM_EMAIL": "contato@fazendadeimpressao.com.br",

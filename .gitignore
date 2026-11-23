@@ -7,3 +7,6 @@ node_modules/
 Thumbs.db
 *.swp
 .vscode/
+
+# Mídias do catálogo: originais e versões otimizadas. Ficam no R2, não no git.
+media/

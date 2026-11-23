@@ -1,0 +1,1519 @@
+{
+ "machines": [
+  {
+   "id": "atlas-matrix",
+   "name": "Atlas MATRIX",
+   "tagline": "Uma solução, infinitas possibilidades",
+   "category": "Impressão direta na peça (DTG)",
+   "summary": "Impressora DTG de etapa única para peças de algodão e poliéster, com pré-tratamento em linha, tecnologia Kornit Karbon contra a migração de corante e efeitos 3D com XDi.",
+   "image": {
+    "src": "/catalogo/img/80eb27991-matrixhome.webp",
+    "small": "/catalogo/img/80eb27991-matrixhome-800.webp",
+    "w": 1272,
+    "h": 711
+   },
+   "overview": [
+    {
+     "id": "video-do-produto",
+     "title": "Vídeo do produto",
+     "kind": "video",
+     "media": [
+      {
+       "type": "youtube",
+       "id": "VnaoJQxIsfY",
+       "title": "Vídeo do produto"
+      }
+     ]
+    },
+    {
+     "id": "ciclo-completo-de-carregamento-e-descarregamento",
+     "title": "Ciclo completo de carregamento e descarregamento",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/c0bb9ba00-atlas-max-plus-2x-shirt-load-print-v10.mp4",
+       "poster": "/catalogo/poster/c0bb9ba00-atlas-max-plus-2x-shirt-load-print-v10.webp",
+       "w": 1080,
+       "h": 1920,
+       "dur": 127,
+       "muted": true,
+       "title": "Ciclo completo de carregamento e descarregamento"
+      }
+     ],
+     "desc": "Ciclo completo com duas camisetas em uma Atlas MAX Plus: carregamento, envio para impressão, impressão e descarregamento. O processo é o mesmo na Atlas MATRIX."
+    },
+    {
+     "id": "kornit-konnect-monitoramento-da-producao-na-nuvem",
+     "title": "Kornit Konnect: monitoramento da produção na nuvem",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/ff8b00e00-konnect1.mp4",
+       "poster": "/catalogo/poster/ff8b00e00-konnect1.webp",
+       "w": 1102,
+       "h": 516,
+       "dur": 115,
+       "muted": false,
+       "title": "Painel geral"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/0cb0bd835-konnect2.mp4",
+       "poster": "/catalogo/poster/0cb0bd835-konnect2.webp",
+       "w": 1084,
+       "h": 512,
+       "dur": 139,
+       "muted": false,
+       "title": "Análise dos equipamentos"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/52a765a09-konnect3.mp4",
+       "poster": "/catalogo/poster/52a765a09-konnect3.webp",
+       "w": 1100,
+       "h": 618,
+       "dur": 71,
+       "muted": false,
+       "title": "Análise dos trabalhos"
+      }
+     ],
+     "desc": "Painel na nuvem da Kornit com os dados de produção e de desempenho dos equipamentos."
+    },
+    {
+     "id": "tecnologia-max-video",
+     "title": "Tecnologia MAX: vídeo",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/2b0c36884-maxtechvideo.mp4",
+       "poster": "/catalogo/poster/2b0c36884-maxtechvideo.webp",
+       "w": 1280,
+       "h": 720,
+       "dur": 74,
+       "muted": false,
+       "title": "Tecnologia MAX: vídeo"
+      }
+     ],
+     "desc": "Tecnologia de impressão patenteada da Kornit."
+    },
+    {
+     "id": "tecnologia-max-demonstracao",
+     "title": "Tecnologia MAX: demonstração",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/c90143ed6-maxtechdemo.mp4",
+       "poster": "/catalogo/poster/c90143ed6-maxtechdemo.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 127,
+       "muted": true,
+       "title": "Tecnologia MAX: demonstração"
+      }
+     ],
+     "desc": "Tecnologia de impressão patenteada da Kornit."
+    },
+    {
+     "id": "exemplos-de-aplicacoes",
+     "title": "Exemplos de aplicações",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/91f0fb8e2-applicationsamples.mp4",
+       "poster": "/catalogo/poster/91f0fb8e2-applicationsamples.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 109,
+       "muted": true,
+       "title": "Exemplos de aplicações"
+      }
+     ]
+    },
+    {
+     "id": "catalogo-da-atlas-matrix",
+     "title": "Catálogo da Atlas MATRIX",
+     "kind": "pdf",
+     "media": [
+      {
+       "type": "pdf",
+       "src": "/midia/doc/1d960cdbc-atlas-matrix-brochure9.pdf",
+       "size": 471501,
+       "title": "Catálogo da Atlas MATRIX"
+      }
+     ]
+    },
+    {
+     "id": "proposta-de-valor",
+     "title": "Proposta de valor",
+     "kind": "image",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/191d96c89-newvalueprop1.webp",
+       "small": "/catalogo/img/191d96c89-newvalueprop1-800.webp",
+       "w": 1170,
+       "h": 640,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/59fce7ad7-newvalueprop2.webp",
+       "small": "/catalogo/img/59fce7ad7-newvalueprop2-800.webp",
+       "w": 1158,
+       "h": 644,
+       "title": "Imagem 2"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/20f770ee0-slide4.webp",
+       "small": "/catalogo/img/20f770ee0-slide4-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 3"
+      }
+     ]
+    },
+    {
+     "id": "insumos-da-atlas-matrix",
+     "title": "Insumos da Atlas MATRIX",
+     "kind": "image",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/c7ada214a-slide8.webp",
+       "small": "/catalogo/img/c7ada214a-slide8-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Insumos da Atlas MATRIX"
+      }
+     ]
+    }
+   ],
+   "features": [
+    {
+     "id": "rapid-size-shifter-rss",
+     "title": "Rapid Size Shifter (RSS)",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/261def18e-the-kornit-rapid-size-shifter1080p-withcaptions.mp4",
+       "poster": "/catalogo/poster/261def18e-the-kornit-rapid-size-shifter1080p-withcaptions.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 109,
+       "muted": false,
+       "title": "Vídeo"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/b5150cd7b-slide18.webp",
+       "small": "/catalogo/img/b5150cd7b-slide18-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      }
+     ],
+     "desc": "Permite usar um único pallet em várias aplicações, com troca rápida do tamanho de impressão.",
+     "x": 13.4,
+     "y": 49.1
+    },
+    {
+     "id": "descarregamento-facil-das-pecas",
+     "title": "Descarregamento fácil das peças",
+     "kind": "video",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/b5150cd7b-slide18.webp",
+       "small": "/catalogo/img/b5150cd7b-slide18-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/158e5ba85-unloading.mp4",
+       "poster": "/catalogo/poster/158e5ba85-unloading.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 15,
+       "muted": false,
+       "title": "Vídeo"
+      }
+     ],
+     "x": 16.1,
+     "y": 65.4
+    },
+    {
+     "id": "pre-tratamento-em-linha",
+     "title": "Pré-tratamento em linha",
+     "kind": "video",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/b38b9f171-slide20.webp",
+       "small": "/catalogo/img/b38b9f171-slide20-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Diluição"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/148090801-inlinetreatment.mp4",
+       "poster": "/catalogo/poster/148090801-inlinetreatment.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 17,
+       "muted": false,
+       "title": "Vídeo"
+      }
+     ],
+     "x": 18.6,
+     "y": 34.3
+    },
+    {
+     "id": "kornit-karbon-para-poliester",
+     "title": "Kornit Karbon para poliéster",
+     "kind": "image",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/7cb39032b-slide6.webp",
+       "small": "/catalogo/img/7cb39032b-slide6-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/22ad41e9b-slide7.webp",
+       "small": "/catalogo/img/22ad41e9b-slide7-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 2"
+      }
+     ],
+     "desc": "Tecnologia que evita a migração do corante do poliéster para a estampa. Indicada para peças de poliéster.",
+     "x": 26.2,
+     "y": 21.2
+    },
+    {
+     "id": "carregamento-facil-das-pecas",
+     "title": "Carregamento fácil das peças",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/07031dbbf-easygarmentloading.mp4",
+       "poster": "/catalogo/poster/07031dbbf-easygarmentloading.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 12,
+       "muted": true,
+       "title": "Carregamento fácil das peças"
+      }
+     ],
+     "x": 26.9,
+     "y": 70.3
+    },
+    {
+     "id": "dois-pallets-e-duas-pontes-de-impressao",
+     "title": "Dois pallets e duas pontes de impressão",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/06d03c68f-dualpallettebridge.mp4",
+       "poster": "/catalogo/poster/06d03c68f-dualpallettebridge.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 43,
+       "muted": false,
+       "title": "Dois pallets e duas pontes de impressão"
+      }
+     ],
+     "x": 38,
+     "y": 15.5
+    },
+    {
+     "id": "deteccao-de-dobras-a-laser",
+     "title": "Detecção de dobras a laser",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/e6e4b2344-wrinkledetection.mp4",
+       "poster": "/catalogo/poster/e6e4b2344-wrinkledetection.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 11,
+       "muted": false,
+       "title": "Detecção de dobras a laser"
+      }
+     ],
+     "x": 50.9,
+     "y": 14.3
+    },
+    {
+     "id": "bandejas-de-tinta-com-sensor-de-nivel",
+     "title": "Bandejas de tinta com sensor de nível",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/d15f07816-inktanks.mp4",
+       "poster": "/catalogo/poster/d15f07816-inktanks.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 25,
+       "muted": true,
+       "title": "Bandejas de tinta com sensor de nível"
+      }
+     ],
+     "x": 59.7,
+     "y": 83.8
+    },
+    {
+     "id": "max-dtfilm-dtf",
+     "title": "MAX DTFilm (DTF)",
+     "kind": "video",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/13fb546ad-slide23.webp",
+       "small": "/catalogo/img/13fb546ad-slide23-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/e00b33ac8-slide24.webp",
+       "small": "/catalogo/img/e00b33ac8-slide24-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 2"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/2dac89c5a-dtfilm-flow.mp4",
+       "poster": "/catalogo/poster/2dac89c5a-dtfilm-flow.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 101,
+       "muted": false,
+       "title": "Fluxo de produção DTF"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/8f3941457-slide26.webp",
+       "small": "/catalogo/img/8f3941457-slide26-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 3"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/907e2d114-slide27.webp",
+       "small": "/catalogo/img/907e2d114-slide27-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 4"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/5d1c43740-slide28.webp",
+       "small": "/catalogo/img/5d1c43740-slide28-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 5"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/c6eeff013-slide29.webp",
+       "small": "/catalogo/img/c6eeff013-slide29-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 6"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/88856e510-slide30.webp",
+       "small": "/catalogo/img/88856e510-slide30-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 7"
+      }
+     ],
+     "desc": "Impressão em filme (direct-to-film), que amplia os produtos que a mesma operação consegue oferecer.",
+     "x": 70.8,
+     "y": 79.1
+    },
+    {
+     "id": "recirculacao-de-tinta",
+     "title": "Recirculação de tinta",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/c3ae650eb-ink-recirculation.mp4",
+       "poster": "/catalogo/poster/c3ae650eb-ink-recirculation.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 40,
+       "muted": false,
+       "title": "Recirculação de tinta"
+      }
+     ],
+     "x": 73.7,
+     "y": 23.9
+    },
+    {
+     "id": "carros-das-cabecas-de-impressao",
+     "title": "Carros das cabeças de impressão",
+     "kind": "image",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/be7fbec02-slide21.webp",
+       "small": "/catalogo/img/be7fbec02-slide21-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/905968973-slide22.webp",
+       "small": "/catalogo/img/905968973-slide22-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 2"
+      }
+     ],
+     "x": 74.9,
+     "y": 38.7
+    },
+    {
+     "id": "efeitos-3d-e-bordado-digital-xdi",
+     "title": "Efeitos 3D e bordado digital (XDi)",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/c28c81ada-xdi-1.mp4",
+       "poster": "/catalogo/poster/c28c81ada-xdi-1.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 29,
+       "muted": true,
+       "title": "Vídeo 1"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/571939763-xdi-2.mp4",
+       "poster": "/catalogo/poster/571939763-xdi-2.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 21,
+       "muted": true,
+       "title": "Vídeo 2"
+      }
+     ],
+     "desc": "Recurso para efeitos em relevo, bordado sem linha, alta densidade e acabamentos parecidos com vinil e transfer de serigrafia.",
+     "x": 76,
+     "y": 56.8
+    }
+   ]
+  },
+  {
+   "id": "presto-max-plus",
+   "name": "Presto MAX PLUS",
+   "tagline": "Feita para alto desempenho",
+   "category": "Impressão direta no tecido, rolo a rolo",
+   "summary": "Sistema rolo a rolo de etapa única: fixação e amaciante aplicados em linha, sem pré ou pós-tratamento externo do tecido.",
+   "image": {
+    "src": "/catalogo/img/82e760cb3-slide42.webp",
+    "small": "/catalogo/img/82e760cb3-slide42-800.webp",
+    "w": 1280,
+    "h": 720
+   },
+   "overview": [
+    {
+     "id": "video-do-produto",
+     "title": "Vídeo do produto",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/7abe410a7-prestomaxplusproductvideowtitles.mp4",
+       "poster": "/catalogo/poster/7abe410a7-prestomaxplusproductvideowtitles.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 117,
+       "muted": false,
+       "title": "Vídeo do produto"
+      }
+     ]
+    },
+    {
+     "id": "tecnologia-max-demonstracao",
+     "title": "Tecnologia MAX: demonstração",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/c90143ed6-maxtechdemo.mp4",
+       "poster": "/catalogo/poster/c90143ed6-maxtechdemo.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 127,
+       "muted": true,
+       "title": "Tecnologia MAX: demonstração"
+      }
+     ],
+     "desc": "Tecnologia de impressão patenteada da Kornit."
+    }
+   ],
+   "features": [
+    {
+     "id": "carro-das-cabecas-de-impressao",
+     "title": "Carro das cabeças de impressão",
+     "kind": "image",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/3e3c76d83-slide11.webp",
+       "small": "/catalogo/img/3e3c76d83-slide11-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/0229c1a69-slide12.webp",
+       "small": "/catalogo/img/0229c1a69-slide12-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 2"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/891bf0c38-slide13.webp",
+       "small": "/catalogo/img/891bf0c38-slide13-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 3"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/fed733a38-slide14.webp",
+       "small": "/catalogo/img/fed733a38-slide14-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 4"
+      }
+     ],
+     "x": 15.9,
+     "y": 47.7
+    },
+    {
+     "id": "recirculacao-de-tinta",
+     "title": "Recirculação de tinta",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/c3ae650eb-ink-recirculation.mp4",
+       "poster": "/catalogo/poster/c3ae650eb-ink-recirculation.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 40,
+       "muted": false,
+       "title": "Recirculação de tinta"
+      }
+     ],
+     "x": 16.8,
+     "y": 31.7
+    },
+    {
+     "id": "impressao-em-alta-velocidade-e-alta-resolucao",
+     "title": "Impressão em alta velocidade e alta resolução",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/5c93d38c9-highspeedprinting.mp4",
+       "poster": "/catalogo/poster/5c93d38c9-highspeedprinting.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 83,
+       "muted": true,
+       "title": "Impressão em alta velocidade e alta resolução"
+      }
+     ],
+     "x": 23,
+     "y": 67.1
+    },
+    {
+     "id": "reservatorios-de-tinta",
+     "title": "Reservatórios de tinta",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/791ae29c7-inkreservoir.mp4",
+       "poster": "/catalogo/poster/791ae29c7-inkreservoir.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 36,
+       "muted": true,
+       "title": "Reservatórios de tinta"
+      }
+     ],
+     "x": 23.5,
+     "y": 23.4
+    },
+    {
+     "id": "interface-com-dois-monitores",
+     "title": "Interface com dois monitores",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/647acf35f-gui1.mp4",
+       "poster": "/catalogo/poster/647acf35f-gui1.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 9,
+       "muted": true,
+       "title": "Vídeo 1"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/57af9e381-gui2.mp4",
+       "poster": "/catalogo/poster/57af9e381-gui2.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 32,
+       "muted": true,
+       "title": "Vídeo 2"
+      }
+     ],
+     "x": 33,
+     "y": 67.6
+    },
+    {
+     "id": "alimentacao-e-passagem-do-tecido",
+     "title": "Alimentação e passagem do tecido",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/89a7b7d80-feeder1.mp4",
+       "poster": "/catalogo/poster/89a7b7d80-feeder1.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 160,
+       "muted": true,
+       "title": "Vídeo 1"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/6a6714a6d-feeder2.mp4",
+       "poster": "/catalogo/poster/6a6714a6d-feeder2.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 29,
+       "muted": true,
+       "title": "Vídeo 2"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/dfd4a32dd-feeder3.mp4",
+       "poster": "/catalogo/poster/dfd4a32dd-feeder3.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 111,
+       "muted": true,
+       "title": "Vídeo 3"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/7ce203c61-feeder4.mp4",
+       "poster": "/catalogo/poster/7ce203c61-feeder4.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 36,
+       "muted": true,
+       "title": "Vídeo 4"
+      }
+     ],
+     "x": 34.5,
+     "y": 23.9
+    },
+    {
+     "id": "sistema-de-cura-modular-mcs",
+     "title": "Sistema de cura modular (MCS)",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/5c7b2b0fb-modularcuringsystem.mp4",
+       "poster": "/catalogo/poster/5c7b2b0fb-modularcuringsystem.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 25,
+       "muted": true,
+       "title": "Sistema de cura modular (MCS)"
+      }
+     ],
+     "x": 39.4,
+     "y": 73.9
+    },
+    {
+     "id": "filtros-de-ar-de-troca-facil",
+     "title": "Filtros de ar de troca fácil",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/2003059d8-airfilter.mp4",
+       "poster": "/catalogo/poster/2003059d8-airfilter.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 12,
+       "muted": true,
+       "title": "Filtros de ar de troca fácil"
+      }
+     ],
+     "x": 49.9,
+     "y": 82.1
+    },
+    {
+     "id": "duosoft-amaciamento-digital",
+     "title": "DuoSoft: amaciamento digital",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/a39e21009-duosoft.mp4",
+       "poster": "/catalogo/poster/a39e21009-duosoft.webp",
+       "w": 1600,
+       "h": 892,
+       "dur": 15,
+       "muted": true,
+       "title": "DuoSoft: amaciamento digital"
+      }
+     ],
+     "desc": "Processo digital de amaciamento a seco, aplicado em linha, sem etapa separada de acabamento.",
+     "x": 53.1,
+     "y": 25.1
+    },
+    {
+     "id": "enrolador-do-tecido",
+     "title": "Enrolador do tecido",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/7922d2268-winder1.mp4",
+       "poster": "/catalogo/poster/7922d2268-winder1.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 83,
+       "muted": true,
+       "title": "Vídeo 1"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/d5f8ee5de-winder2.mp4",
+       "poster": "/catalogo/poster/d5f8ee5de-winder2.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 38,
+       "muted": true,
+       "title": "Vídeo 2"
+      }
+     ],
+     "x": 72.7,
+     "y": 83.6
+    },
+    {
+     "id": "guias-de-alinhamento-do-tecido",
+     "title": "Guias de alinhamento do tecido",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/9b2e7ad35-alignmentguides.mp4",
+       "poster": "/catalogo/poster/9b2e7ad35-alignmentguides.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 5,
+       "muted": true,
+       "title": "Guias de alinhamento do tecido"
+      }
+     ],
+     "x": 73,
+     "y": 58
+    },
+    {
+     "id": "duratech-resistencia-da-estampa",
+     "title": "DuraTech: resistência da estampa",
+     "kind": "image",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/1e8496177-slide3.webp",
+       "small": "/catalogo/img/1e8496177-slide3-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/1b7ae21c2-slide4.webp",
+       "small": "/catalogo/img/1b7ae21c2-slide4-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 2"
+      }
+     ],
+     "desc": "Canal de tinta exclusivo que aumenta a resistência da estampa ao desgaste, à flexão e à abrasão.",
+     "x": 88.4,
+     "y": 35.7
+    },
+    {
+     "id": "precise-overprint-registro-preciso",
+     "title": "Precise Overprint: registro preciso",
+     "kind": "video",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/2bc10d54e-slide5.webp",
+       "small": "/catalogo/img/2bc10d54e-slide5-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/41def96a6-slide7.webp",
+       "small": "/catalogo/img/41def96a6-slide7-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 2"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/5c0f0d799-preciseoverprint.mp4",
+       "poster": "/catalogo/poster/5c0f0d799-preciseoverprint.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 109,
+       "muted": false,
+       "title": "Vídeo"
+      }
+     ],
+     "desc": "Sistema de câmeras, lentes e iluminação que compensa o estiramento do tecido em tempo real e posiciona a estampa com precisão.",
+     "x": 88.8,
+     "y": 49.2
+    },
+    {
+     "id": "qualiset-calibracao-automatica",
+     "title": "QualiSet: calibração automática",
+     "kind": "image",
+     "media": [
+      {
+       "type": "image",
+       "src": "/catalogo/img/3ccbd95e7-slide8.webp",
+       "small": "/catalogo/img/3ccbd95e7-slide8-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 1"
+      },
+      {
+       "type": "image",
+       "src": "/catalogo/img/1faa7b750-slide9.webp",
+       "small": "/catalogo/img/1faa7b750-slide9-800.webp",
+       "w": 1280,
+       "h": 720,
+       "title": "Imagem 2"
+      }
+     ],
+     "desc": "Calibração autônoma da impressora por visão de máquina.",
+     "x": 88.8,
+     "y": 67.9
+    }
+   ]
+  },
+  {
+   "id": "apollo",
+   "name": "Apollo",
+   "tagline": "A potência da produção em massa",
+   "category": "Impressão direta na peça (DTG)",
+   "summary": "Linha DTG para produção em massa, com carregamento automático, ajuste automático do tamanho do pallet, pré-tratamento em linha, cura inteligente e descarregamento automático.",
+   "image": {
+    "src": "/catalogo/img/257a22f17-slide38.webp",
+    "small": "/catalogo/img/257a22f17-slide38-800.webp",
+    "w": 1280,
+    "h": 720
+   },
+   "overview": [
+    {
+     "id": "video-do-produto",
+     "title": "Vídeo do produto",
+     "kind": "video",
+     "media": [
+      {
+       "type": "youtube",
+       "id": "Wuhuvfn_uXg",
+       "title": "Vídeo do produto"
+      }
+     ]
+    },
+    {
+     "id": "visao-geral-da-linha",
+     "title": "Visão geral da linha",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/85388cbb0-generalview1.mp4",
+       "poster": "/catalogo/poster/85388cbb0-generalview1.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 25,
+       "muted": true,
+       "title": "Vídeo 1"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/c6eac07f7-generalview2.mp4",
+       "poster": "/catalogo/poster/c6eac07f7-generalview2.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 35,
+       "muted": false,
+       "title": "Vídeo 2"
+      }
+     ]
+    },
+    {
+     "id": "processo-completo-de-impressao",
+     "title": "Processo completo de impressão",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/9e39bc1c3-fullprintingprocess.mp4",
+       "poster": "/catalogo/poster/9e39bc1c3-fullprintingprocess.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 126,
+       "muted": true,
+       "title": "Processo completo de impressão"
+      }
+     ]
+    },
+    {
+     "id": "tecnologia-max-video",
+     "title": "Tecnologia MAX: vídeo",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/2b0c36884-maxtechvideo.mp4",
+       "poster": "/catalogo/poster/2b0c36884-maxtechvideo.webp",
+       "w": 1280,
+       "h": 720,
+       "dur": 74,
+       "muted": false,
+       "title": "Tecnologia MAX: vídeo"
+      }
+     ],
+     "desc": "Tecnologia de impressão patenteada da Kornit."
+    },
+    {
+     "id": "tecnologia-max-demonstracao",
+     "title": "Tecnologia MAX: demonstração",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/c90143ed6-maxtechdemo.mp4",
+       "poster": "/catalogo/poster/c90143ed6-maxtechdemo.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 127,
+       "muted": true,
+       "title": "Tecnologia MAX: demonstração"
+      }
+     ],
+     "desc": "Tecnologia de impressão patenteada da Kornit."
+    },
+    {
+     "id": "kornit-konnect-monitoramento-da-producao-na-nuvem",
+     "title": "Kornit Konnect: monitoramento da produção na nuvem",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/ff8b00e00-konnect1.mp4",
+       "poster": "/catalogo/poster/ff8b00e00-konnect1.webp",
+       "w": 1102,
+       "h": 516,
+       "dur": 115,
+       "muted": false,
+       "title": "Painel geral"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/0cb0bd835-konnect2.mp4",
+       "poster": "/catalogo/poster/0cb0bd835-konnect2.webp",
+       "w": 1084,
+       "h": 512,
+       "dur": 139,
+       "muted": false,
+       "title": "Análise dos equipamentos"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/52a765a09-konnect3.mp4",
+       "poster": "/catalogo/poster/52a765a09-konnect3.webp",
+       "w": 1100,
+       "h": 618,
+       "dur": 71,
+       "muted": false,
+       "title": "Análise dos trabalhos"
+      }
+     ],
+     "desc": "Painel na nuvem da Kornit com os dados de produção e de desempenho dos equipamentos."
+    }
+   ],
+   "features": [
+    {
+     "id": "saida-das-pecas",
+     "title": "Saída das peças",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/45b58ed7e-discharge1.mp4",
+       "poster": "/catalogo/poster/45b58ed7e-discharge1.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 25,
+       "muted": true,
+       "title": "Animação 3D"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/5eeef8003-discharge2.mp4",
+       "poster": "/catalogo/poster/5eeef8003-discharge2.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 4,
+       "muted": true,
+       "title": "Em operação"
+      }
+     ],
+     "x": 4.6,
+     "y": 53.4
+    },
+    {
+     "id": "secador-com-cura-inteligente",
+     "title": "Secador com cura inteligente",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/9d9aedc7f-smartcuring.mp4",
+       "poster": "/catalogo/poster/9d9aedc7f-smartcuring.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 67,
+       "muted": false,
+       "title": "Secador com cura inteligente"
+      }
+     ],
+     "desc": "Ajusta a cura de acordo com a peça, em duas etapas: infravermelho e ar quente.",
+     "x": 23.1,
+     "y": 71.1
+    },
+    {
+     "id": "descarregamento-automatico-ou-manual",
+     "title": "Descarregamento automático ou manual",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/ebcd6356d-autounloader1.mp4",
+       "poster": "/catalogo/poster/ebcd6356d-autounloader1.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 8,
+       "muted": true,
+       "title": "Vídeo 1"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/20a55067d-autounloader2.mp4",
+       "poster": "/catalogo/poster/20a55067d-autounloader2.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 14,
+       "muted": true,
+       "title": "Vídeo 2"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/6dbdd8856-autounloader3.mp4",
+       "poster": "/catalogo/poster/6dbdd8856-autounloader3.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 33,
+       "muted": true,
+       "title": "Vídeo 3"
+      }
+     ],
+     "desc": "O descarregador retira a peça do pallet e a coloca na esteira do secador.",
+     "x": 35.8,
+     "y": 31.7
+    },
+    {
+     "id": "descarregamento-automatico-com-etiqueta-na-gola",
+     "title": "Descarregamento automático com etiqueta na gola",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/58742d3de-automaticnecktagunloading.mp4",
+       "poster": "/catalogo/poster/58742d3de-automaticnecktagunloading.webp",
+       "w": 640,
+       "h": 352,
+       "dur": 11,
+       "muted": true,
+       "title": "Descarregamento automático com etiqueta na gola"
+      }
+     ],
+     "x": 41.9,
+     "y": 70.5
+    },
+    {
+     "id": "size-shifter-etiqueta-na-gola-e-pallets",
+     "title": "Size Shifter, etiqueta na gola e pallets",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/7df291c5b-ss1.mp4",
+       "poster": "/catalogo/poster/7df291c5b-ss1.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 18,
+       "muted": false,
+       "title": "Size Shifter"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/97be02d6e-ss2-necktag.mp4",
+       "poster": "/catalogo/poster/97be02d6e-ss2-necktag.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 50,
+       "muted": true,
+       "title": "Etiqueta na gola: animação 3D"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/3f7ca5f5b-ss3-necktaglive.mp4",
+       "poster": "/catalogo/poster/3f7ca5f5b-ss3-necktaglive.webp",
+       "w": 640,
+       "h": 352,
+       "dur": 7,
+       "muted": true,
+       "title": "Etiqueta na gola: em operação"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/0345655e8-ss3-grandpallet.mp4",
+       "poster": "/catalogo/poster/0345655e8-ss3-grandpallet.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 13,
+       "muted": true,
+       "title": "Pallet Grand"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/c2ba227be-ss4-longpallet.mp4",
+       "poster": "/catalogo/poster/c2ba227be-ss4-longpallet.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 21,
+       "muted": true,
+       "title": "Pallet longo"
+      }
+     ],
+     "desc": "Com base nos dados da peça, o pallet muda de tamanho automaticamente.",
+     "x": 45,
+     "y": 32.7
+    },
+    {
+     "id": "esteira-de-transporte-dos-pallets",
+     "title": "Esteira de transporte dos pallets",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/8dfd80e30-palletbelt.mp4",
+       "poster": "/catalogo/poster/8dfd80e30-palletbelt.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 4,
+       "muted": false,
+       "title": "Esteira de transporte dos pallets"
+      }
+     ],
+     "x": 52.6,
+     "y": 67.7
+    },
+    {
+     "id": "carregador-automatico",
+     "title": "Carregador automático",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/fbeedc3dc-autoloader3d.mp4",
+       "poster": "/catalogo/poster/fbeedc3dc-autoloader3d.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 38,
+       "muted": true,
+       "title": "Animação 3D"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/328379b7b-autoloaderlive.mp4",
+       "poster": "/catalogo/poster/328379b7b-autoloaderlive.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 10,
+       "muted": true,
+       "title": "Em operação"
+      }
+     ],
+     "desc": "O operador entrega a peça ao carregador, que a posiciona no pallet. Em seguida é feita a inspeção de qualidade.",
+     "x": 53.6,
+     "y": 32.3
+    },
+    {
+     "id": "detector-de-dobras",
+     "title": "Detector de dobras",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/76940cf93-wrinkledetector.mp4",
+       "poster": "/catalogo/poster/76940cf93-wrinkledetector.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 128,
+       "muted": true,
+       "title": "Detector de dobras"
+      }
+     ],
+     "x": 60,
+     "y": 32.2
+    },
+    {
+     "id": "estacao-de-pre-tratamento-fixa",
+     "title": "Estação de pré-tratamento (Fixa)",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/667cf831d-fixa1.mp4",
+       "poster": "/catalogo/poster/667cf831d-fixa1.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 45,
+       "muted": false,
+       "title": "Vídeo 1"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/e425ef591-fixa2.mp4",
+       "poster": "/catalogo/poster/e425ef591-fixa2.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 10,
+       "muted": false,
+       "title": "Vídeo 2"
+      }
+     ],
+     "desc": "Aplica o pré-tratamento (Fixa) na quantidade ajustada para o tipo de peça identificado na leitura.",
+     "x": 66.8,
+     "y": 33.8
+    },
+    {
+     "id": "armazenamento-da-tinta-branca",
+     "title": "Armazenamento da tinta branca",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/296d90fe9-whiteinkstorage.mp4",
+       "poster": "/catalogo/poster/296d90fe9-whiteinkstorage.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 16,
+       "muted": false,
+       "title": "Armazenamento da tinta branca"
+      }
+     ],
+     "x": 68.8,
+     "y": 73.6
+    },
+    {
+     "id": "estacao-de-impressao-do-branco",
+     "title": "Estação de impressão do branco",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/590c80978-whitestation3d.mp4",
+       "poster": "/catalogo/poster/590c80978-whitestation3d.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 33,
+       "muted": false,
+       "title": "Animação 3D"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/2b9aeafc9-whitestationlive.mp4",
+       "poster": "/catalogo/poster/2b9aeafc9-whitestationlive.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 5,
+       "muted": true,
+       "title": "Em operação"
+      }
+     ],
+     "desc": "Imprime a camada de branco. A Apollo tem 35 cabeças de impressão: 15 para o branco e 20 para as cores.",
+     "x": 74,
+     "y": 34.3
+    },
+    {
+     "id": "armazenamento-das-tintas-coloridas",
+     "title": "Armazenamento das tintas coloridas",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/ae26510e0-colorinkstorage.mp4",
+       "poster": "/catalogo/poster/ae26510e0-colorinkstorage.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 16,
+       "muted": true,
+       "title": "Armazenamento das tintas coloridas"
+      }
+     ],
+     "x": 76.7,
+     "y": 72.4
+    },
+    {
+     "id": "estacao-de-impressao-das-cores",
+     "title": "Estação de impressão das cores",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/ade9c7176-colorstation3d.mp4",
+       "poster": "/catalogo/poster/ade9c7176-colorstation3d.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 67,
+       "muted": false,
+       "title": "Animação 3D"
+      },
+      {
+       "type": "video",
+       "src": "/midia/v/446c2b9e4-colorstationlive.mp4",
+       "poster": "/catalogo/poster/446c2b9e4-colorstationlive.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 11,
+       "muted": false,
+       "title": "Em operação"
+      }
+     ],
+     "desc": "Imprime as cores. Cada peça passa pelas duas estações de impressão, a do branco e a das cores.",
+     "x": 81.8,
+     "y": 34.1
+    },
+    {
+     "id": "recirculacao-de-tinta",
+     "title": "Recirculação de tinta",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/c3ae650eb-ink-recirculation.mp4",
+       "poster": "/catalogo/poster/c3ae650eb-ink-recirculation.webp",
+       "w": 960,
+       "h": 532,
+       "dur": 40,
+       "muted": false,
+       "title": "Recirculação de tinta"
+      }
+     ],
+     "x": 87.5,
+     "y": 72.8
+    },
+    {
+     "id": "filtro-traseiro",
+     "title": "Filtro traseiro",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/50d4e17a9-rearfilter.mp4",
+       "poster": "/catalogo/poster/50d4e17a9-rearfilter.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 15,
+       "muted": true,
+       "title": "Filtro traseiro"
+      }
+     ],
+     "x": 94.4,
+     "y": 47.4
+    }
+   ]
+  }
+ ],
+ "testimonials": [
+  {
+   "id": "us-colorworks",
+   "title": "US Colorworks",
+   "media": [
+    {
+     "type": "youtube",
+     "id": "t2BgqL260CQ",
+     "title": "Depoimento da US Colorworks"
+    }
+   ]
+  }
+ ]
+}

@@ -2,8 +2,9 @@
  * Worker do site Fazenda de Impressão.
  *
  * Os arquivos estáticos de public/ são servidos direto pela Cloudflare. Este Worker só
- * roda nas rotas /api/* (ver "run_worker_first" no wrangler.jsonc) e hoje atende o envio
- * dos formulários, que segue por e-mail pela API do Resend.
+ * roda nas rotas /api/*, /midia/* e /catalogo/* (ver "run_worker_first" no wrangler.jsonc):
+ * atende o envio dos formulários, que segue por e-mail pela API do Resend, serve as mídias
+ * pesadas do catálogo virtual a partir do R2 e monta as páginas de cada equipamento.
  */
 
 export interface Env {
@@ -12,6 +13,8 @@ export interface Env {
   FROM_EMAIL: string;
   FROM_NAME: string;
   TO_EMAIL: string;
+  /** Vídeos e PDFs do catálogo virtual, servidos em /midia/*. */
+  MIDIA: R2Bucket;
   /** Só para testes locais. Em produção usa a API oficial do Resend. */
   RESEND_URL?: string;
 }
@@ -219,9 +222,219 @@ async function contato(request: Request, env: Env): Promise<Response> {
   return responder(200, true, perfil.sucesso);
 }
 
+const TIPOS_MIDIA: Record<string, string> = {
+  mp4: 'video/mp4',
+  pdf: 'application/pdf',
+  webp: 'image/webp',
+};
+const CHAVE_MIDIA_RE = /^[a-z0-9][a-z0-9-]*(\/[a-z0-9][a-z0-9.-]*)+$/;
+
+/**
+ * Serve os vídeos e PDFs do catálogo a partir do R2. Eles ficam fora de public/ porque
+ * passam do limite de 25 MiB por arquivo dos static assets. Suporta Range (obrigatório
+ * para o Safari tocar vídeo e para avançar o vídeo sem baixar tudo) e If-None-Match.
+ * Os nomes levam um hash do arquivo de origem, então o cache pode ser imutável.
+ */
+async function midia(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
+  // /midia/v/arquivo.mp4 → chave "v/arquivo.mp4" no bucket.
+  const chave = decodeURIComponent(new URL(request.url).pathname.slice('/midia/'.length));
+  if (!CHAVE_MIDIA_RE.test(chave) || chave.includes('..')) {
+    return new Response('Arquivo não encontrado.', { status: 404 });
+  }
+
+  const cache = caches.default;
+  const emCache = await cache.match(request);
+  if (emCache) return emCache;
+
+  const headers = new Headers({
+    'Accept-Ranges': 'bytes',
+    'Cache-Control': 'public, max-age=31536000, immutable',
+    'X-Content-Type-Options': 'nosniff',
+  });
+
+  if (request.method === 'HEAD') {
+    const info = await env.MIDIA.head(chave);
+    if (!info) return new Response(null, { status: 404 });
+    info.writeHttpMetadata(headers);
+    headers.set('ETag', info.httpEtag);
+    headers.set('Content-Length', String(info.size));
+    if (!headers.has('Content-Type')) headers.set('Content-Type', TIPOS_MIDIA[chave.split('.').pop() ?? ''] ?? 'application/octet-stream');
+    return new Response(null, { headers });
+  }
+
+  const pedeTrecho = request.headers.has('Range');
+  const objeto = await env.MIDIA.get(chave, {
+    onlyIf: request.headers,
+    range: pedeTrecho ? request.headers : undefined,
+  });
+  if (!objeto) return new Response('Arquivo não encontrado.', { status: 404 });
+
+  objeto.writeHttpMetadata(headers);
+  headers.set('ETag', objeto.httpEtag);
+  if (!headers.has('Content-Type')) headers.set('Content-Type', TIPOS_MIDIA[chave.split('.').pop() ?? ''] ?? 'application/octet-stream');
+
+  // Sem corpo: a condição If-None-Match bateu.
+  if (!('body' in objeto)) return new Response(null, { status: 304, headers });
+
+  if (pedeTrecho && objeto.range) {
+    const r = objeto.range as { offset?: number; length?: number; suffix?: number };
+    const inicio = r.suffix !== undefined ? objeto.size - r.suffix : (r.offset ?? 0);
+    const tamanho = r.suffix !== undefined ? r.suffix : (r.length ?? objeto.size - inicio);
+    headers.set('Content-Range', `bytes ${inicio}-${inicio + tamanho - 1}/${objeto.size}`);
+    headers.set('Content-Length', String(tamanho));
+    return new Response(objeto.body, { status: 206, headers });
+  }
+
+  headers.set('Content-Length', String(objeto.size));
+  const resposta = new Response(objeto.body, { headers });
+  // O cache da borda guarda o arquivo inteiro e passa a responder os próximos Range sozinho.
+  ctx.waitUntil(cache.put(request, resposta.clone()));
+  return resposta;
+}
+
+type ItemCatalogo = { id: string; title: string };
+type MaquinaCatalogo = {
+  id: string;
+  name: string;
+  tagline: string;
+  category: string;
+  summary: string;
+  overview: ItemCatalogo[];
+  features: ItemCatalogo[];
+};
+
+const SITE_URL = 'https://fazendadeimpressao.com.br';
+const CABECALHOS_SEGURANCA: Record<string, string> = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Strict-Transport-Security': 'max-age=31536000',
+};
+
+/** Mesmo ícone de play de public/catalogo/catalogo.js. */
+const ICONE_PLAY =
+  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+
+const ESCAPE_HTML: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ESCAPE_HTML[c]);
+
+let maquinasEmCache: Promise<MaquinaCatalogo[]> | null = null;
+function lerMaquinas(request: Request, env: Env): Promise<MaquinaCatalogo[]> {
+  maquinasEmCache ??= env.ASSETS.fetch(new URL('/catalogo/catalogo.json', request.url))
+    .then((r) => {
+      if (!r.ok) throw new Error(`catalogo.json respondeu HTTP ${r.status}`);
+      return r.json<{ machines: MaquinaCatalogo[] }>();
+    })
+    .then((c) => c.machines)
+    .catch((erro) => {
+      maquinasEmCache = null;
+      throw erro;
+    });
+  return maquinasEmCache;
+}
+
+async function paginaNaoEncontrada(request: Request, env: Env): Promise<Response> {
+  const r = await env.ASSETS.fetch(new URL('/404', request.url));
+  return new Response(r.body, {
+    status: 404,
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', ...CABECALHOS_SEGURANCA },
+  });
+}
+
+/**
+ * /catalogo/<equipamento>[/<item>]: serve o mesmo HTML da visão geral, mas com título,
+ * descrição, canonical e o cabeçalho da página do equipamento já preenchidos. Assim cada
+ * equipamento tem URL própria indexável e a página não pisca a visão geral antes do script.
+ */
+async function catalogo(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const partes = url.pathname.slice('/catalogo/'.length).split('/').filter(Boolean);
+  // A própria visão geral e os arquivos (css, js, json, imagens) seguem como estáticos.
+  if (partes.length === 0 || /\.[a-z0-9]+$/i.test(url.pathname)) return env.ASSETS.fetch(request);
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
+  if (url.pathname.endsWith('/')) {
+    return Response.redirect(`${url.origin}/catalogo/${partes.join('/')}${url.search}`, 301);
+  }
+
+  const [idMaquina, idItem, ...sobra] = partes;
+  let maquinas: MaquinaCatalogo[];
+  try {
+    maquinas = await lerMaquinas(request, env);
+  } catch (erro) {
+    console.error('[catalogo] falha ao ler catalogo.json', erro);
+    return env.ASSETS.fetch(new URL('/catalogo/', request.url));
+  }
+  const m = maquinas.find((x) => x.id === idMaquina);
+  const item = m && idItem ? [...m.overview, ...m.features].find((x) => x.id === idItem) : undefined;
+  if (!m || (idItem && !item) || sobra.length) return paginaNaoEncontrada(request, env);
+
+  const base = await env.ASSETS.fetch(new URL('/catalogo/', request.url));
+  if (!base.ok) return base;
+
+  const titulo = [item?.title, m.name, 'Catálogo virtual', 'Fazenda de Impressão'].filter(Boolean).join(' | ');
+  const descricao = item
+    ? `${item.title} da ${m.name}: veja este recurso em vídeo e imagens no catálogo virtual da Fazenda de Impressão.`
+    : `${m.summary} Veja ${m.features.length} recursos em vídeo, imagens e catálogos técnicos.`;
+  // Os itens apontam para a página do equipamento: o conteúdo indexável é o mesmo.
+  const canonical = `${SITE_URL}/catalogo/${m.id}`;
+  const video = m.overview.find((o) => o.id === 'video-do-produto');
+
+  const cabecalho = `
+  <div class="wrap m-top">
+    <nav class="crumbs" aria-label="Você está em"><a href="/catalogo/">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(m.name)}</span></nav>
+    <nav class="switch" aria-label="Equipamentos">${maquinas
+      .map((x) => `<a href="/catalogo/${x.id}"${x.id === m.id ? ' aria-current="page"' : ''}>${escHtml(x.name)}</a>`)
+      .join('')}</nav>
+  </div>
+  <header class="wrap m-head">
+    <div><p class="eyebrow">${escHtml(m.category)}</p><h1 tabindex="-1">${escHtml(m.name)}</h1><p class="m-tag">${escHtml(m.tagline)}</p></div>
+    <div class="m-side">
+      <p class="m-summary">${escHtml(m.summary)}</p>
+      ${video ? `<a class="play-link" href="/catalogo/${m.id}/${video.id}"><span class="mat-ico">${ICONE_PLAY}</span>Assistir ao vídeo do produto</a>` : ''}
+    </div>
+  </header>
+  <div class="wrap ssr-only">
+    <h2 class="sec-title">Materiais e recursos</h2>
+    <ul class="ssr-list">${[...m.overview, ...m.features]
+      .map((i) => `<li><a href="/catalogo/${m.id}/${i.id}">${escHtml(i.title)}</a></li>`)
+      .join('')}</ul>
+  </div>`;
+
+  const pagina = new HTMLRewriter()
+    .on('title', { element: (e) => void e.setInnerContent(titulo) })
+    .on('meta[name="description"]', { element: (e) => void e.setAttribute('content', descricao) })
+    .on('meta[property="og:title"]', { element: (e) => void e.setAttribute('content', titulo) })
+    .on('meta[property="og:description"]', { element: (e) => void e.setAttribute('content', descricao) })
+    .on('meta[property="og:url"]', { element: (e) => void e.setAttribute('content', canonical) })
+    .on('link[rel="canonical"]', { element: (e) => void e.setAttribute('href', canonical) })
+    .on('#inicio', { element: (e) => void e.setAttribute('hidden', '') })
+    .on('#maquina', {
+      element: (e) => {
+        e.removeAttribute('hidden');
+        e.setInnerContent(cabecalho, { html: true });
+      },
+    })
+    .transform(base);
+
+  const headers = new Headers(pagina.headers);
+  headers.delete('ETag');
+  headers.delete('Content-Length');
+  headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  for (const [k, v] of Object.entries(CABECALHOS_SEGURANCA)) headers.set(k, v);
+  return new Response(request.method === 'HEAD' ? null : pagina.body, { status: 200, headers });
+}
+
 export default {
-  async fetch(request, env): Promise<Response> {
+  async fetch(request, env, ctx): Promise<Response> {
     const { pathname } = new URL(request.url);
+    if (pathname.startsWith('/midia/')) return midia(request, env, ctx);
+    if (pathname.startsWith('/catalogo/')) return catalogo(request, env);
     if (pathname === '/api/contato') return contato(request, env);
     if (pathname.startsWith('/api/')) return responder(404, false, 'Endereço não encontrado.');
     return env.ASSETS.fetch(request);

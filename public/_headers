@@ -10,3 +10,10 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Imagens e pôsteres do catálogo: o nome leva o hash do arquivo de origem.
+/catalogo/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/catalogo/poster/*
+  Cache-Control: public, max-age=31536000, immutable
