@@ -1,12 +1,14 @@
 {
   "name": "fazenda-de-impressao",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
+    "db:migrar": "wrangler d1 migrations apply fazenda-contatos --remote",
+    "db:migrar:local": "wrangler d1 migrations apply fazenda-contatos --local",
     "midia:otimizar": "scripts/midia-otimizar.sh",
     "midia:upload": "scripts/midia-upload.sh remote",
     "midia:upload:local": "scripts/midia-upload.sh local"

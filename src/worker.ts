@@ -3,8 +3,9 @@
  *
  * Os arquivos estáticos de public/ são servidos direto pela Cloudflare. Este Worker só
  * roda nas rotas /api/*, /midia/* e /catalogo/* (ver "run_worker_first" no wrangler.jsonc):
- * atende o envio dos formulários, que segue por e-mail pela API do Resend, serve as mídias
- * pesadas do catálogo virtual a partir do R2 e monta as páginas de cada equipamento.
+ * atende o envio dos formulários (grava no D1 e avisa por e-mail pela API do Resend), serve
+ * as mídias pesadas do catálogo virtual a partir do R2 e monta as páginas de cada equipamento.
+ * O cron reenvia os avisos que falharam e apaga os contatos que passaram do prazo de retenção.
  */
 
 export interface Env {
@@ -15,11 +16,13 @@ export interface Env {
   TO_EMAIL: string;
   /** Vídeos e PDFs do catálogo virtual, servidos em /midia/*. */
   MIDIA: R2Bucket;
+  /** Contatos recebidos pelos formulários (tabela "contatos", ver migrations/). */
+  DB: D1Database;
   /** Só para testes locais. Em produção usa a API oficial do Resend. */
   RESEND_URL?: string;
 }
 
-const VERSAO_POLITICA = '16/11/2026';
+const VERSAO_POLITICA = '08/12/2026';
 const CONTATO_FALLBACK = 'israel.kenan@kornit.com';
 const WHATSAPP = '(11) 93382-4455';
 const RESEND_URL = 'https://api.resend.com/emails';
@@ -116,7 +119,7 @@ function texto(form: FormData, nome: string): string {
     .join(', ');
 }
 
-async function contato(request: Request, env: Env): Promise<Response> {
+async function contato(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'POST') {
     return responder(405, false, 'Este endereço aceita apenas o envio dos formulários do site.', { Allow: 'POST' });
   }
@@ -177,49 +180,167 @@ async function contato(request: Request, env: Env): Promise<Response> {
     );
   }
 
-  if (!env.RESEND_API_KEY || !env.FROM_EMAIL) {
-    console.error('[contato] RESEND_API_KEY ou FROM_EMAIL não configurados');
-    return responder(500, false, ERRO_SERVIDOR);
+  dados.email = dados.email.toLowerCase();
+  const registro: Contato = {
+    id: crypto.randomUUID(),
+    criado_em: new Date().toISOString(),
+    perfil: perfilId,
+    nome: dados[perfil.campoNome],
+    email: dados.email,
+    whatsapp: dados.whatsapp || null,
+    dados: JSON.stringify(dados),
+    consentimento_ip: request.headers.get('CF-Connecting-IP'),
+    versao_politica: VERSAO_POLITICA,
+    email_tentativas: 0,
+  };
+
+  // O banco é a fonte da verdade; o e-mail é só o aviso. Se uma das duas etapas falhar,
+  // a outra garante que o contato não se perde. Os avisos que não saíram são reenviados pelo cron.
+  let gravado = false;
+  try {
+    await env.DB.prepare(
+      `INSERT INTO contatos (id, criado_em, perfil, nome, email, whatsapp, dados, consentimento_ip, versao_politica)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)`,
+    )
+      .bind(
+        registro.id,
+        registro.criado_em,
+        registro.perfil,
+        registro.nome,
+        registro.email,
+        registro.whatsapp,
+        registro.dados,
+        registro.consentimento_ip,
+        registro.versao_politica,
+      )
+      .run();
+    gravado = true;
+  } catch (erro) {
+    console.error('[contato] falha ao gravar no banco', erro);
   }
 
+  const envio = await enviarAviso(env, registro);
+  if (gravado) ctx.waitUntil(registrarEnvio(env, registro.id, envio));
+  else if (!envio.ok) console.error(`[contato] contato perdido: não foi gravado nem enviado (${registro.perfil})`);
+
+  return gravado || envio.ok ? responder(200, true, perfil.sucesso) : responder(502, false, ERRO_SERVIDOR);
+}
+
+/** Uma linha da tabela "contatos" com o necessário para montar e reenviar o aviso. */
+type Contato = {
+  id: string;
+  criado_em: string;
+  perfil: string;
+  nome: string;
+  email: string;
+  whatsapp: string | null;
+  dados: string;
+  consentimento_ip: string | null;
+  versao_politica: string;
+  email_tentativas: number;
+};
+
+type ResultadoEnvio = { ok: true; id: string | null } | { ok: false; erro: string };
+
+/** Envia ao time o aviso de um contato pelo Resend. Nunca lança erro: devolve o resultado. */
+async function enviarAviso(env: Env, c: Contato): Promise<ResultadoEnvio> {
+  const perfil = PERFIS[c.perfil];
+  if (!perfil) return { ok: false, erro: `perfil desconhecido: ${c.perfil}` };
+  if (!env.RESEND_API_KEY || !env.FROM_EMAIL) {
+    console.error('[contato] RESEND_API_KEY ou FROM_EMAIL não configurados');
+    return { ok: false, erro: 'RESEND_API_KEY ou FROM_EMAIL não configurados' };
+  }
+
+  const dados = JSON.parse(c.dados) as Record<string, string>;
   const linhas = Object.entries(perfil.campos).map(
     ([nome, { rotulo }]) => `${rotulo}: ${dados[nome] || 'não informado'}`,
   );
-  const ip = request.headers.get('CF-Connecting-IP') ?? 'desconhecido';
   linhas.push(
     '',
-    `Consentimento LGPD: aceito em ${dataHora.format(new Date())} (horário de Brasília), IP ${ip}, Política de Privacidade de ${VERSAO_POLITICA}.`,
-    'Enviado pelo formulário do site fazendadeimpressao.com.br.',
+    `Consentimento LGPD: aceito em ${dataHora.format(new Date(c.criado_em))} (horário de Brasília), IP ${c.consentimento_ip ?? 'desconhecido'}, Política de Privacidade de ${c.versao_politica}.`,
+    `Enviado pelo formulário do site fazendadeimpressao.com.br. Registro ${c.id}.`,
   );
 
-  const nome = dados[perfil.campoNome];
   try {
     const resposta = await fetch(env.RESEND_URL || RESEND_URL, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${env.RESEND_API_KEY}`,
         'Content-Type': 'application/json',
+        // Evita aviso duplicado quando o cron reenvia algo que o Resend já tinha aceitado (vale por 24 h).
+        'Idempotency-Key': c.id,
       },
       body: JSON.stringify({
         from: `${env.FROM_NAME || 'Fazenda de Impressão'} <${env.FROM_EMAIL}>`,
         to: [env.TO_EMAIL || CONTATO_FALLBACK],
-        reply_to: dados.email,
-        subject: `[Fazenda de Impressão] ${perfil.assunto}: ${nome}`,
+        reply_to: c.email,
+        subject: `[Fazenda de Impressão] ${perfil.assunto}: ${c.nome}`,
         text: linhas.join('\n') + '\n',
-        tags: [{ name: 'perfil', value: perfilId }],
+        tags: [{ name: 'perfil', value: c.perfil }],
       }),
       signal: AbortSignal.timeout(15_000),
     });
     if (!resposta.ok) {
-      console.error(`[contato] Resend respondeu HTTP ${resposta.status}: ${await resposta.text()}`);
-      return responder(502, false, ERRO_SERVIDOR);
+      const erro = `Resend respondeu HTTP ${resposta.status}: ${(await resposta.text()).slice(0, 500)}`;
+      console.error(`[contato] ${erro}`);
+      return { ok: false, erro };
     }
+    const { id } = await resposta.json<{ id?: string }>().catch(() => ({ id: undefined }));
+    return { ok: true, id: id ?? null };
   } catch (erro) {
     console.error('[contato] falha ao chamar o Resend', erro);
-    return responder(502, false, ERRO_SERVIDOR);
+    return { ok: false, erro: String(erro).slice(0, 500) };
   }
+}
 
-  return responder(200, true, perfil.sucesso);
+async function registrarEnvio(env: Env, id: string, r: ResultadoEnvio): Promise<void> {
+  try {
+    await env.DB.prepare(
+      `UPDATE contatos
+          SET email_status = ?2, email_tentativas = email_tentativas + 1, email_id = ?3, email_erro = ?4
+        WHERE id = ?1`,
+    )
+      .bind(id, r.ok ? 'enviado' : 'falhou', r.ok ? r.id : null, r.ok ? null : r.erro)
+      .run();
+  } catch (erro) {
+    console.error(`[contato] falha ao registrar o envio do aviso ${id}`, erro);
+  }
+}
+
+const MAX_TENTATIVAS = 8;
+/** Espera antes de o cron pegar um contato, para não disputar com o envio feito na própria requisição. */
+const ESPERA_REENVIO_MS = 5 * 60_000;
+const ANOS_RETENCAO = 2;
+/** Mesma expressão de "triggers.crons" no wrangler.jsonc: todo dia às 7h UTC (4h em Brasília). */
+const CRON_RETENCAO = '0 7 * * *';
+
+/** Cron: reenvia os avisos que não saíram. Desiste depois de MAX_TENTATIVAS (fica registrado no banco). */
+async function reenviarPendentes(env: Env): Promise<void> {
+  const { results } = await env.DB.prepare(
+    `SELECT id, criado_em, perfil, nome, email, whatsapp, dados, consentimento_ip, versao_politica, email_tentativas
+       FROM contatos
+      WHERE email_status <> 'enviado' AND email_tentativas < ?1 AND criado_em < ?2
+      ORDER BY criado_em
+      LIMIT 20`,
+  )
+    .bind(MAX_TENTATIVAS, new Date(Date.now() - ESPERA_REENVIO_MS).toISOString())
+    .all<Contato>();
+
+  for (const c of results) {
+    const r = await enviarAviso(env, c);
+    await registrarEnvio(env, c.id, r);
+    if (!r.ok && c.email_tentativas + 1 >= MAX_TENTATIVAS) {
+      console.error(`[contato] aviso ${c.id} não enviado após ${MAX_TENTATIVAS} tentativas; consulte a tabela contatos`);
+    }
+  }
+}
+
+/** Cron: apaga os contatos com mais de ANOS_RETENCAO anos, prazo da seção 6 da Política de Privacidade. */
+async function apagarContatosAntigos(env: Env): Promise<void> {
+  const limite = new Date();
+  limite.setUTCFullYear(limite.getUTCFullYear() - ANOS_RETENCAO);
+  const r = await env.DB.prepare('DELETE FROM contatos WHERE criado_em < ?1').bind(limite.toISOString()).run();
+  if (r.meta.changes) console.log(`[contato] ${r.meta.changes} contato(s) apagado(s) pelo prazo de retenção`);
 }
 
 const TIPOS_MIDIA: Record<string, string> = {
@@ -435,8 +556,13 @@ export default {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith('/midia/')) return midia(request, env, ctx);
     if (pathname.startsWith('/catalogo/')) return catalogo(request, env);
-    if (pathname === '/api/contato') return contato(request, env);
+    if (pathname === '/api/contato') return contato(request, env, ctx);
     if (pathname.startsWith('/api/')) return responder(404, false, 'Endereço não encontrado.');
     return env.ASSETS.fetch(request);
+  },
+
+  async scheduled(controller, env): Promise<void> {
+    if (controller.cron === CRON_RETENCAO) await apagarContatosAntigos(env);
+    else await reenviarPendentes(env);
   },
 } satisfies ExportedHandler<Env>;

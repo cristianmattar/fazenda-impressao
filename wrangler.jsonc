@@ -23,6 +23,19 @@
   // por arquivo dos static assets. Criar uma vez: `npx wrangler r2 bucket create fazenda-catalogo-midia`.
   // Enviar os arquivos: `npm run midia:upload` (ver scripts/midia-upload.sh).
   "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "fazenda-catalogo-midia" }],
+  // Contatos dos formulários. Fonte da verdade; o e-mail é só o aviso. Esquema em migrations/:
+  // aplicar com `npm run db:migrar` (produção) ou `npm run db:migrar:local` (dev) antes do deploy.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fazenda-contatos",
+      "database_id": "1a0bfd65-fec8-4bfe-89da-65a6126440a8",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // A cada 15 min: reenvia avisos que falharam. Diariamente às 7h UTC: apaga contatos com mais de 2 anos.
+  // A segunda expressão precisa ser igual a CRON_RETENCAO em src/worker.ts.
+  "triggers": { "crons": ["*/15 * * * *", "0 7 * * *"] },
   // Valores públicos. A chave do Resend é segredo: `npx wrangler secret put RESEND_API_KEY`.
   "vars": {
     "FROM_EMAIL": "contato@fazendadeimpressao.com.br",
