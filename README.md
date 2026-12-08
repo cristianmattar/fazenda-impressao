@@ -2,12 +2,19 @@
 
 Site institucional da Fazenda de Impressão, publicado como Cloudflare Worker com static assets.
 
+<p align="center">
+  <img src="docs/captura-desktop.webp" alt="Abertura do site no computador" width="72%">
+  &nbsp;
+  <img src="docs/captura-celular.webp" alt="Abertura do site no celular" width="21%">
+</p>
+
 ## Estrutura
 
 - `public/`: páginas, imagens, fontes e cabeçalhos HTTP (`_headers`). Servido direto pela Cloudflare.
 - `public/catalogo/`: catálogo virtual dos equipamentos. `catalogo.json` é a fonte dos dados (equipamentos, recursos, posição dos marcadores na imagem e mídias); `catalogo.js` monta as páginas e o visor.
 - `src/worker.ts`: roda só nas rotas `/api/*`, `/midia/*` e `/catalogo/*`. Atende `POST /api/contato` (formulários: grava no D1 e avisa por e-mail pelo Resend), serve vídeos e PDFs do catálogo a partir do R2 em `/midia/*` e monta as páginas de cada equipamento (`/catalogo/atlas-matrix` etc.) com título e meta tags próprios.
 - `migrations/`: esquema do banco D1 `fazenda-contatos`.
+- `docs/`: capturas de tela usadas neste README (não vão para o ar).
 - `scripts/`: preparo e envio das mídias do catálogo.
 - `media/` (fora do git): originais e versões otimizadas das mídias do catálogo.
 - `wrangler.jsonc`: configuração do Worker, bucket R2, banco D1, crons e variáveis públicas (remetente e destinatário dos e-mails).
