@@ -17,6 +17,10 @@ esac
 
 BUCKET=fazenda-catalogo-midia
 cd "$(dirname "$0")/.."
+# Os comandos de R2 não leem o account_id do wrangler.jsonc: sem isto, quem tem acesso
+# a mais de uma conta Cloudflare recebe erro em modo não interativo.
+CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-$(grep -oE '"account_id": *"[0-9a-f]+"' wrangler.jsonc | grep -oE '[0-9a-f]{32}')}
+export CLOUDFLARE_ACCOUNT_ID
 
 enviar() {  # $1 = arquivo, $2 = content-type
   local chave=${1#media/}
