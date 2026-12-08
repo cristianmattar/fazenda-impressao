@@ -60,5 +60,3 @@ npx wrangler secret put RESEND_API_KEY   # só na primeira vez ou ao trocar a ch
 npm run db:migrar                        # aplica as migrações pendentes do banco
 npm run deploy
 ```
-
-O que ainda falta fazer está no `TODO.md`.

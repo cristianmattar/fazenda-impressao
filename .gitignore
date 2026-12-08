@@ -10,3 +10,7 @@ Thumbs.db
 
 # Mídias do catálogo: originais e versões otimizadas. Ficam no R2, não no git.
 media/
+
+# Anotações internas e configuração local de ferramentas: fora do repositório público.
+TODO.md
+.claude/
