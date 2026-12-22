@@ -1,19 +1,19 @@
 /**
- * Catálogo virtual: visão geral, página de cada equipamento e visor de mídias.
+ * Tecnologia (catálogo virtual dos equipamentos): visão geral, página de cada equipamento e visor de mídias.
  *
  * Rotas (todas servidas pelo mesmo HTML; o Worker ajusta título e meta tags):
- *   /catalogo/                       visão geral
- *   /catalogo/<equipamento>          imagem com os recursos numerados + materiais
- *   /catalogo/<equipamento>/<item>   mesma página com o visor aberto no item
+ *   /tecnologia/                     visão geral
+ *   /tecnologia/<equipamento>        imagem com os recursos numerados + materiais
+ *   /tecnologia/<equipamento>/<item> mesma página com o visor aberto no item
  *
- * Os dados vêm de /catalogo/catalogo.json. Os links são <a href> de verdade: funcionam
+ * Os dados vêm de /tecnologia/tecnologia.json. Os links são <a href> de verdade: funcionam
  * sem script, abrem em nova aba e são lidos pelos buscadores. O script só intercepta o
  * clique para trocar de página sem recarregar.
  */
 
-const BASE = '/catalogo';
+const BASE = '/tecnologia';
 const SITE = 'Fazenda de Impressão';
-const TITULO_INICIO = `Catálogo virtual de impressoras Kornit | ${SITE}`;
+const TITULO_INICIO = `Tecnologia: impressoras Kornit por dentro | ${SITE}`;
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -54,7 +54,7 @@ function resumoMidia(media) {
 
 // ---------------------------------------------------------------- estado
 
-let catalogo;
+let dados;
 const maquinas = new Map();
 const telas = { inicio: $('#inicio'), maquina: $('#maquina') };
 const visor = $('#visor');
@@ -80,14 +80,14 @@ let origemDoVisor = null;
 
 const rotaDe = (pathname) => {
   const [maquina = null, item = null] = pathname
-    .replace(/^\/catalogo\/?/, '')
+    .replace(/^\/tecnologia\/?/, '')
     .split('/')
     .filter(Boolean);
   return { maquina, item };
 };
 // ---------------------------------------------------------------- recursos vistos
 // Fica só no navegador da pessoa. Serve para ela saber onde parou; não é dado importante.
-const CHAVE_VISTOS = 'catalogo:vistos:v1';
+const CHAVE_VISTOS = 'tecnologia:vistos:v1';
 const vistos = (() => {
   try {
     return JSON.parse(localStorage.getItem(CHAVE_VISTOS) ?? '{}') ?? {};
@@ -116,15 +116,15 @@ const itensDa = (m) => [...m.features, ...m.overview];
 async function iniciar() {
   $$('[data-ano]').forEach((e) => (e.textContent = String(new Date().getFullYear())));
   try {
-    const r = await fetch(`${BASE}/catalogo.json`);
+    const r = await fetch(`${BASE}/tecnologia.json`);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    catalogo = await r.json();
+    dados = await r.json();
   } catch (erro) {
-    console.error('[catálogo] falha ao carregar os dados', erro);
+    console.error('[tecnologia] falha ao carregar os dados', erro);
     mostrarErroDeCarga();
     return;
   }
-  for (const m of catalogo.machines) maquinas.set(m.id, m);
+  for (const m of dados.machines) maquinas.set(m.id, m);
 
   preencherContagens();
   montarDepoimentos();
@@ -158,7 +158,7 @@ function preencherContagens() {
 function montarDepoimentos() {
   const lista = $('[data-testimonials]');
   if (!lista) return;
-  lista.innerHTML = catalogo.testimonials
+  lista.innerHTML = dados.testimonials
     .map(
       (t) => `<li><button class="t-card" type="button" data-depoimento="${esc(t.id)}">
         <span class="t-thumb"><img src="${BASE}/img/depoimentos-a900e7b29.webp" width="640" height="252" alt="" loading="lazy" decoding="async">
@@ -174,8 +174,8 @@ function montarDepoimentos() {
 function aoClicar(e) {
   const depo = e.target.closest('[data-depoimento]');
   if (depo) {
-    const indice = catalogo.testimonials.findIndex((t) => t.id === depo.dataset.depoimento);
-    abrirVisor({ maquina: null, itens: catalogo.testimonials, indice, rotulo: 'Depoimentos' });
+    const indice = dados.testimonials.findIndex((t) => t.id === depo.dataset.depoimento);
+    abrirVisor({ maquina: null, itens: dados.testimonials, indice, rotulo: 'Depoimentos' });
     return;
   }
 
@@ -260,7 +260,7 @@ function atualizarTitulo() {
   const m = maquina && maquinas.get(maquina);
   if (!m) return void (document.title = TITULO_INICIO);
   const i = item && itensDa(m).find((x) => x.id === item);
-  document.title = [i?.title, m.name, 'Catálogo virtual', SITE].filter(Boolean).join(' | ');
+  document.title = [i?.title, m.name, 'Tecnologia', SITE].filter(Boolean).join(' | ');
 }
 
 function mostrarInicio() {
@@ -275,8 +275,8 @@ function mostrarMaquina(m) {
   const video = m.overview.find((o) => o.id === 'video-do-produto');
   telas.maquina.innerHTML = `
   <div class="wrap m-top">
-    <nav class="crumbs" aria-label="Você está em"><a href="${BASE}/">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">${esc(m.name)}</span></nav>
-    <nav class="switch" aria-label="Equipamentos">${catalogo.machines
+    <nav class="crumbs" aria-label="Você está em"><a href="${BASE}/">Tecnologia</a><span aria-hidden="true">/</span><span aria-current="page">${esc(m.name)}</span></nav>
+    <nav class="switch" aria-label="Equipamentos">${dados.machines
       .map((x) => `<a href="${caminho(x.id)}"${x.id === m.id ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`)
       .join('')}</nav>
   </div>

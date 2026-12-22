@@ -11,9 +11,9 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Imagens e pôsteres do catálogo: o nome leva o hash do arquivo de origem.
-/catalogo/img/*
+# Imagens e pôsteres da página de tecnologia: o nome leva o hash do arquivo de origem.
+/tecnologia/img/*
   Cache-Control: public, max-age=31536000, immutable
 
-/catalogo/poster/*
+/tecnologia/poster/*
   Cache-Control: public, max-age=31536000, immutable

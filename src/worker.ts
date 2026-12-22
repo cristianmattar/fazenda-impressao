@@ -2,9 +2,9 @@
  * Worker do site Fazenda de Impressão.
  *
  * Os arquivos estáticos de public/ são servidos direto pela Cloudflare. Este Worker só
- * roda nas rotas /api/*, /midia/* e /catalogo/* (ver "run_worker_first" no wrangler.jsonc):
+ * roda nas rotas /api/*, /midia/*, /tecnologia/* (ver "run_worker_first" no wrangler.jsonc):
  * atende o envio dos formulários (grava no D1 e avisa por e-mail pela API do Resend), serve
- * as mídias pesadas do catálogo virtual a partir do R2 e monta as páginas de cada equipamento.
+ * as mídias pesadas da página de tecnologia a partir do R2 e monta as páginas de cada equipamento.
  * O cron reenvia os avisos que falharam e apaga os contatos que passaram do prazo de retenção.
  */
 
@@ -14,7 +14,7 @@ export interface Env {
   FROM_EMAIL: string;
   FROM_NAME: string;
   TO_EMAIL: string;
-  /** Vídeos e PDFs do catálogo virtual, servidos em /midia/*. */
+  /** Vídeos e PDFs da página de tecnologia, servidos em /midia/*. */
   MIDIA: R2Bucket;
   /** Contatos recebidos pelos formulários (tabela "contatos", ver migrations/). */
   DB: D1Database;
@@ -351,7 +351,7 @@ const TIPOS_MIDIA: Record<string, string> = {
 const CHAVE_MIDIA_RE = /^[a-z0-9][a-z0-9-]*(\/[a-z0-9][a-z0-9.-]*)+$/;
 
 /**
- * Serve os vídeos e PDFs do catálogo a partir do R2. Eles ficam fora de public/ porque
+ * Serve os vídeos e PDFs da página de tecnologia a partir do R2. Eles ficam fora de public/ porque
  * passam do limite de 25 MiB por arquivo dos static assets. Suporta Range (obrigatório
  * para o Safari tocar vídeo e para avançar o vídeo sem baixar tudo) e If-None-Match.
  * Os nomes levam um hash do arquivo de origem, então o cache pode ser imutável.
@@ -416,18 +416,20 @@ async function midia(request: Request, env: Env, ctx: ExecutionContext): Promise
   return resposta;
 }
 
-type ItemCatalogo = { id: string; title: string };
-type MaquinaCatalogo = {
+type ItemEquipamento = { id: string; title: string };
+type Maquina = {
   id: string;
   name: string;
   tagline: string;
   category: string;
   summary: string;
-  overview: ItemCatalogo[];
-  features: ItemCatalogo[];
+  overview: ItemEquipamento[];
+  features: ItemEquipamento[];
 };
 
 const SITE_URL = 'https://fazendadeimpressao.com.br';
+/** Página dos equipamentos. Sempre com a barra no fim. */
+const BASE_TECNOLOGIA = '/tecnologia/';
 const CABECALHOS_SEGURANCA: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
@@ -436,19 +438,19 @@ const CABECALHOS_SEGURANCA: Record<string, string> = {
   'Strict-Transport-Security': 'max-age=31536000',
 };
 
-/** Mesmo ícone de play de public/catalogo/catalogo.js. */
+/** Mesmo ícone de play de public/tecnologia/tecnologia.js. */
 const ICONE_PLAY =
   '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
 
 const ESCAPE_HTML: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ESCAPE_HTML[c]);
 
-let maquinasEmCache: Promise<MaquinaCatalogo[]> | null = null;
-function lerMaquinas(request: Request, env: Env): Promise<MaquinaCatalogo[]> {
-  maquinasEmCache ??= env.ASSETS.fetch(new URL('/catalogo/catalogo.json', request.url))
+let maquinasEmCache: Promise<Maquina[]> | null = null;
+function lerMaquinas(request: Request, env: Env): Promise<Maquina[]> {
+  maquinasEmCache ??= env.ASSETS.fetch(new URL('/tecnologia/tecnologia.json', request.url))
     .then((r) => {
-      if (!r.ok) throw new Error(`catalogo.json respondeu HTTP ${r.status}`);
-      return r.json<{ machines: MaquinaCatalogo[] }>();
+      if (!r.ok) throw new Error(`tecnologia.json respondeu HTTP ${r.status}`);
+      return r.json<{ machines: Maquina[] }>();
     })
     .then((c) => c.machines)
     .catch((erro) => {
@@ -467,63 +469,63 @@ async function paginaNaoEncontrada(request: Request, env: Env): Promise<Response
 }
 
 /**
- * /catalogo/<equipamento>[/<item>]: serve o mesmo HTML da visão geral, mas com título,
+ * /tecnologia/<equipamento>[/<item>]: serve o mesmo HTML da visão geral, mas com título,
  * descrição, canonical e o cabeçalho da página do equipamento já preenchidos. Assim cada
  * equipamento tem URL própria indexável e a página não pisca a visão geral antes do script.
  */
-async function catalogo(request: Request, env: Env): Promise<Response> {
+async function tecnologia(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  const partes = url.pathname.slice('/catalogo/'.length).split('/').filter(Boolean);
+  const partes = url.pathname.slice(BASE_TECNOLOGIA.length).split('/').filter(Boolean);
   // A própria visão geral e os arquivos (css, js, json, imagens) seguem como estáticos.
   if (partes.length === 0 || /\.[a-z0-9]+$/i.test(url.pathname)) return env.ASSETS.fetch(request);
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
   if (url.pathname.endsWith('/')) {
-    return Response.redirect(`${url.origin}/catalogo/${partes.join('/')}${url.search}`, 301);
+    return Response.redirect(`${url.origin}${BASE_TECNOLOGIA}${partes.join('/')}${url.search}`, 301);
   }
 
   const [idMaquina, idItem, ...sobra] = partes;
-  let maquinas: MaquinaCatalogo[];
+  let maquinas: Maquina[];
   try {
     maquinas = await lerMaquinas(request, env);
   } catch (erro) {
-    console.error('[catalogo] falha ao ler catalogo.json', erro);
-    return env.ASSETS.fetch(new URL('/catalogo/', request.url));
+    console.error('[tecnologia] falha ao ler tecnologia.json', erro);
+    return env.ASSETS.fetch(new URL(BASE_TECNOLOGIA, request.url));
   }
   const m = maquinas.find((x) => x.id === idMaquina);
   const item = m && idItem ? [...m.overview, ...m.features].find((x) => x.id === idItem) : undefined;
   if (!m || (idItem && !item) || sobra.length) return paginaNaoEncontrada(request, env);
 
-  const base = await env.ASSETS.fetch(new URL('/catalogo/', request.url));
+  const base = await env.ASSETS.fetch(new URL(BASE_TECNOLOGIA, request.url));
   if (!base.ok) return base;
 
-  const titulo = [item?.title, m.name, 'Catálogo virtual', 'Fazenda de Impressão'].filter(Boolean).join(' | ');
+  const titulo = [item?.title, m.name, 'Tecnologia', 'Fazenda de Impressão'].filter(Boolean).join(' | ');
   const descricao = item
-    ? `${item.title} da ${m.name}: veja este recurso em vídeo e imagens no catálogo virtual da Fazenda de Impressão.`
+    ? `${item.title} da ${m.name}: veja este recurso em vídeo e imagens na página de tecnologia da Fazenda de Impressão.`
     : `${m.summary} Veja ${m.features.length} recursos em vídeo, imagens e catálogos técnicos.`;
   // Os itens apontam para a página do equipamento: o conteúdo indexável é o mesmo.
-  const canonical = `${SITE_URL}/catalogo/${m.id}`;
+  const canonical = `${SITE_URL}${BASE_TECNOLOGIA}${m.id}`;
   const video = m.overview.find((o) => o.id === 'video-do-produto');
 
   const cabecalho = `
   <div class="wrap m-top">
-    <nav class="crumbs" aria-label="Você está em"><a href="/catalogo/">Catálogo</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(m.name)}</span></nav>
+    <nav class="crumbs" aria-label="Você está em"><a href="${BASE_TECNOLOGIA}">Tecnologia</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(m.name)}</span></nav>
     <nav class="switch" aria-label="Equipamentos">${maquinas
-      .map((x) => `<a href="/catalogo/${x.id}"${x.id === m.id ? ' aria-current="page"' : ''}>${escHtml(x.name)}</a>`)
+      .map((x) => `<a href="${BASE_TECNOLOGIA}${x.id}"${x.id === m.id ? ' aria-current="page"' : ''}>${escHtml(x.name)}</a>`)
       .join('')}</nav>
   </div>
   <header class="wrap m-head">
     <div><p class="eyebrow">${escHtml(m.category)}</p><h1 tabindex="-1">${escHtml(m.name)}</h1><p class="m-tag">${escHtml(m.tagline)}</p></div>
     <div class="m-side">
       <p class="m-summary">${escHtml(m.summary)}</p>
-      ${video ? `<a class="play-link" href="/catalogo/${m.id}/${video.id}"><span class="mat-ico">${ICONE_PLAY}</span>Assistir ao vídeo do produto</a>` : ''}
+      ${video ? `<a class="play-link" href="${BASE_TECNOLOGIA}${m.id}/${video.id}"><span class="mat-ico">${ICONE_PLAY}</span>Assistir ao vídeo do produto</a>` : ''}
     </div>
   </header>
   <div class="wrap ssr-only">
     <h2 class="sec-title">Materiais e recursos</h2>
     <ul class="ssr-list">${[...m.overview, ...m.features]
-      .map((i) => `<li><a href="/catalogo/${m.id}/${i.id}">${escHtml(i.title)}</a></li>`)
+      .map((i) => `<li><a href="${BASE_TECNOLOGIA}${m.id}/${i.id}">${escHtml(i.title)}</a></li>`)
       .join('')}</ul>
   </div>`;
 
@@ -555,7 +557,7 @@ export default {
   async fetch(request, env, ctx): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith('/midia/')) return midia(request, env, ctx);
-    if (pathname.startsWith('/catalogo/')) return catalogo(request, env);
+    if (pathname.startsWith(BASE_TECNOLOGIA)) return tecnologia(request, env);
     if (pathname === '/api/contato') return contato(request, env, ctx);
     if (pathname.startsWith('/api/')) return responder(404, false, 'Endereço não encontrado.');
     return env.ASSETS.fetch(request);

@@ -11,12 +11,12 @@ Site institucional da Fazenda de Impressão, publicado como Cloudflare Worker co
 ## Estrutura
 
 - `public/`: páginas, imagens, fontes e cabeçalhos HTTP (`_headers`). Servido direto pela Cloudflare.
-- `public/catalogo/`: catálogo virtual dos equipamentos. `catalogo.json` é a fonte dos dados (equipamentos, recursos, posição dos marcadores na imagem e mídias); `catalogo.js` monta as páginas e o visor.
-- `src/worker.ts`: roda só nas rotas `/api/*`, `/midia/*` e `/catalogo/*`. Atende `POST /api/contato` (formulários: grava no D1 e avisa por e-mail pelo Resend), serve vídeos e PDFs do catálogo a partir do R2 em `/midia/*` e monta as páginas de cada equipamento (`/catalogo/atlas-matrix` etc.) com título e meta tags próprios.
+- `public/tecnologia/`: página de tecnologia, com o catálogo virtual dos equipamentos. `tecnologia.json` é a fonte dos dados (equipamentos, recursos, posição dos marcadores na imagem e mídias); `tecnologia.js` monta as páginas e o visor.
+- `src/worker.ts`: roda só nas rotas `/api/*`, `/midia/*` e `/tecnologia/*`. Atende `POST /api/contato` (formulários: grava no D1 e avisa por e-mail pelo Resend), serve vídeos e PDFs da página de tecnologia a partir do R2 em `/midia/*` e monta as páginas de cada equipamento (`/tecnologia/atlas-matrix` etc.) com título e meta tags próprios.
 - `migrations/`: esquema do banco D1 `fazenda-contatos`.
 - `docs/`: capturas de tela usadas neste README (não vão para o ar).
-- `scripts/`: preparo e envio das mídias do catálogo.
-- `media/` (fora do git): originais e versões otimizadas das mídias do catálogo.
+- `scripts/`: preparo e envio das mídias da página de tecnologia.
+- `media/` (fora do git): originais e versões otimizadas das mídias da página de tecnologia.
 - `wrangler.jsonc`: configuração do Worker, bucket R2, banco D1, crons e variáveis públicas (remetente e destinatário dos e-mails).
 
 ## Contatos dos formulários
@@ -36,9 +36,9 @@ npx wrangler d1 execute fazenda-contatos --remote --command "DELETE FROM contato
 
 Para mudar o esquema, crie um arquivo novo em `migrations/` (nunca edite um já aplicado) e rode `npm run db:migrar` antes do deploy.
 
-## Mídias do catálogo
+## Mídias da página de tecnologia
 
-Vídeos e PDFs passam do limite de 25 MiB por arquivo dos static assets, então ficam no bucket R2 `fazenda-catalogo-midia`. Imagens e pôsteres são pequenos e ficam em `public/catalogo/`.
+Vídeos e PDFs passam do limite de 25 MiB por arquivo dos static assets, então ficam no bucket R2 `fazenda-de-impressao-midia`. Imagens e pôsteres são pequenos e ficam em `public/tecnologia/`.
 
 ```bash
 npm run midia:otimizar        # baixa os originais e gera as versões para a web em media/
@@ -46,7 +46,7 @@ npm run midia:upload:local    # envia vídeos e PDFs para o R2 local do `npm run
 npm run midia:upload          # envia para o R2 de produção
 ```
 
-Para trocar ou incluir uma mídia: coloque o arquivo otimizado em `media/v/` (vídeo) ou `media/doc/` (PDF), envie com `npm run midia:upload` e referencie em `catalogo.json` como `/midia/v/<arquivo>.mp4`. Use nomes novos a cada versão do arquivo: o cache é imutável.
+Para trocar ou incluir uma mídia: coloque o arquivo otimizado em `media/v/` (vídeo) ou `media/doc/` (PDF), envie com `npm run midia:upload` e referencie em `tecnologia.json` como `/midia/v/<arquivo>.mp4`. Use nomes novos a cada versão do arquivo: o cache é imutável.
 
 ## Desenvolvimento
 
@@ -54,7 +54,7 @@ Para trocar ou incluir uma mídia: coloque o arquivo otimizado em `media/v/` (v�
 npm install
 cp .dev.vars.example .dev.vars   # coloque uma API key de teste do Resend
 npm run db:migrar:local          # cria a tabela de contatos no D1 local
-npm run midia:upload:local       # uma vez, para o catálogo ter vídeos no ambiente local
+npm run midia:upload:local       # uma vez, para a página de tecnologia ter vídeos no ambiente local
 npm run dev                      # http://localhost:8787
 npm run typecheck
 ```

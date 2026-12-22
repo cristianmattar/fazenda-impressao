@@ -7,8 +7,8 @@
    "category": "Impressão direta na peça (DTG)",
    "summary": "Impressora DTG de etapa única para peças de algodão e poliéster, com pré-tratamento em linha, tecnologia Kornit Karbon contra a migração de corante e efeitos 3D com XDi.",
    "image": {
-    "src": "/catalogo/img/80eb27991-matrixhome.webp",
-    "small": "/catalogo/img/80eb27991-matrixhome-800.webp",
+    "src": "/tecnologia/img/80eb27991-matrixhome.webp",
+    "small": "/tecnologia/img/80eb27991-matrixhome-800.webp",
     "w": 1272,
     "h": 711
    },
@@ -33,7 +33,7 @@
       {
        "type": "video",
        "src": "/midia/v/c0bb9ba00-atlas-max-plus-2x-shirt-load-print-v10.mp4",
-       "poster": "/catalogo/poster/c0bb9ba00-atlas-max-plus-2x-shirt-load-print-v10.webp",
+       "poster": "/tecnologia/poster/c0bb9ba00-atlas-max-plus-2x-shirt-load-print-v10.webp",
        "w": 1080,
        "h": 1920,
        "dur": 127,
@@ -51,7 +51,7 @@
       {
        "type": "video",
        "src": "/midia/v/ff8b00e00-konnect1.mp4",
-       "poster": "/catalogo/poster/ff8b00e00-konnect1.webp",
+       "poster": "/tecnologia/poster/ff8b00e00-konnect1.webp",
        "w": 1102,
        "h": 516,
        "dur": 115,
@@ -61,7 +61,7 @@
       {
        "type": "video",
        "src": "/midia/v/0cb0bd835-konnect2.mp4",
-       "poster": "/catalogo/poster/0cb0bd835-konnect2.webp",
+       "poster": "/tecnologia/poster/0cb0bd835-konnect2.webp",
        "w": 1084,
        "h": 512,
        "dur": 139,
@@ -71,7 +71,7 @@
       {
        "type": "video",
        "src": "/midia/v/52a765a09-konnect3.mp4",
-       "poster": "/catalogo/poster/52a765a09-konnect3.webp",
+       "poster": "/tecnologia/poster/52a765a09-konnect3.webp",
        "w": 1100,
        "h": 618,
        "dur": 71,
@@ -89,7 +89,7 @@
       {
        "type": "video",
        "src": "/midia/v/2b0c36884-maxtechvideo.mp4",
-       "poster": "/catalogo/poster/2b0c36884-maxtechvideo.webp",
+       "poster": "/tecnologia/poster/2b0c36884-maxtechvideo.webp",
        "w": 1280,
        "h": 720,
        "dur": 74,
@@ -107,7 +107,7 @@
       {
        "type": "video",
        "src": "/midia/v/c90143ed6-maxtechdemo.mp4",
-       "poster": "/catalogo/poster/c90143ed6-maxtechdemo.webp",
+       "poster": "/tecnologia/poster/c90143ed6-maxtechdemo.webp",
        "w": 1600,
        "h": 900,
        "dur": 127,
@@ -125,7 +125,7 @@
       {
        "type": "video",
        "src": "/midia/v/91f0fb8e2-applicationsamples.mp4",
-       "poster": "/catalogo/poster/91f0fb8e2-applicationsamples.webp",
+       "poster": "/tecnologia/poster/91f0fb8e2-applicationsamples.webp",
        "w": 960,
        "h": 532,
        "dur": 109,
@@ -154,24 +154,24 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/191d96c89-newvalueprop1.webp",
-       "small": "/catalogo/img/191d96c89-newvalueprop1-800.webp",
+       "src": "/tecnologia/img/191d96c89-newvalueprop1.webp",
+       "small": "/tecnologia/img/191d96c89-newvalueprop1-800.webp",
        "w": 1170,
        "h": 640,
        "title": "Imagem 1"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/59fce7ad7-newvalueprop2.webp",
-       "small": "/catalogo/img/59fce7ad7-newvalueprop2-800.webp",
+       "src": "/tecnologia/img/59fce7ad7-newvalueprop2.webp",
+       "small": "/tecnologia/img/59fce7ad7-newvalueprop2-800.webp",
        "w": 1158,
        "h": 644,
        "title": "Imagem 2"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/20f770ee0-slide4.webp",
-       "small": "/catalogo/img/20f770ee0-slide4-800.webp",
+       "src": "/tecnologia/img/20f770ee0-slide4.webp",
+       "small": "/tecnologia/img/20f770ee0-slide4-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 3"
@@ -185,8 +185,8 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/c7ada214a-slide8.webp",
-       "small": "/catalogo/img/c7ada214a-slide8-800.webp",
+       "src": "/tecnologia/img/c7ada214a-slide8.webp",
+       "small": "/tecnologia/img/c7ada214a-slide8-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Insumos da Atlas MATRIX"
@@ -203,7 +203,7 @@
       {
        "type": "video",
        "src": "/midia/v/261def18e-the-kornit-rapid-size-shifter1080p-withcaptions.mp4",
-       "poster": "/catalogo/poster/261def18e-the-kornit-rapid-size-shifter1080p-withcaptions.webp",
+       "poster": "/tecnologia/poster/261def18e-the-kornit-rapid-size-shifter1080p-withcaptions.webp",
        "w": 1600,
        "h": 900,
        "dur": 109,
@@ -212,8 +212,8 @@
       },
       {
        "type": "image",
-       "src": "/catalogo/img/b5150cd7b-slide18.webp",
-       "small": "/catalogo/img/b5150cd7b-slide18-800.webp",
+       "src": "/tecnologia/img/b5150cd7b-slide18.webp",
+       "small": "/tecnologia/img/b5150cd7b-slide18-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
@@ -230,8 +230,8 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/b5150cd7b-slide18.webp",
-       "small": "/catalogo/img/b5150cd7b-slide18-800.webp",
+       "src": "/tecnologia/img/b5150cd7b-slide18.webp",
+       "small": "/tecnologia/img/b5150cd7b-slide18-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
@@ -239,7 +239,7 @@
       {
        "type": "video",
        "src": "/midia/v/158e5ba85-unloading.mp4",
-       "poster": "/catalogo/poster/158e5ba85-unloading.webp",
+       "poster": "/tecnologia/poster/158e5ba85-unloading.webp",
        "w": 960,
        "h": 532,
        "dur": 15,
@@ -257,8 +257,8 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/b38b9f171-slide20.webp",
-       "small": "/catalogo/img/b38b9f171-slide20-800.webp",
+       "src": "/tecnologia/img/b38b9f171-slide20.webp",
+       "small": "/tecnologia/img/b38b9f171-slide20-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Diluição"
@@ -266,7 +266,7 @@
       {
        "type": "video",
        "src": "/midia/v/148090801-inlinetreatment.mp4",
-       "poster": "/catalogo/poster/148090801-inlinetreatment.webp",
+       "poster": "/tecnologia/poster/148090801-inlinetreatment.webp",
        "w": 960,
        "h": 532,
        "dur": 17,
@@ -284,16 +284,16 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/7cb39032b-slide6.webp",
-       "small": "/catalogo/img/7cb39032b-slide6-800.webp",
+       "src": "/tecnologia/img/7cb39032b-slide6.webp",
+       "small": "/tecnologia/img/7cb39032b-slide6-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/22ad41e9b-slide7.webp",
-       "small": "/catalogo/img/22ad41e9b-slide7-800.webp",
+       "src": "/tecnologia/img/22ad41e9b-slide7.webp",
+       "small": "/tecnologia/img/22ad41e9b-slide7-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 2"
@@ -311,7 +311,7 @@
       {
        "type": "video",
        "src": "/midia/v/07031dbbf-easygarmentloading.mp4",
-       "poster": "/catalogo/poster/07031dbbf-easygarmentloading.webp",
+       "poster": "/tecnologia/poster/07031dbbf-easygarmentloading.webp",
        "w": 1600,
        "h": 900,
        "dur": 12,
@@ -330,7 +330,7 @@
       {
        "type": "video",
        "src": "/midia/v/06d03c68f-dualpallettebridge.mp4",
-       "poster": "/catalogo/poster/06d03c68f-dualpallettebridge.webp",
+       "poster": "/tecnologia/poster/06d03c68f-dualpallettebridge.webp",
        "w": 960,
        "h": 532,
        "dur": 43,
@@ -349,7 +349,7 @@
       {
        "type": "video",
        "src": "/midia/v/e6e4b2344-wrinkledetection.mp4",
-       "poster": "/catalogo/poster/e6e4b2344-wrinkledetection.webp",
+       "poster": "/tecnologia/poster/e6e4b2344-wrinkledetection.webp",
        "w": 960,
        "h": 532,
        "dur": 11,
@@ -368,7 +368,7 @@
       {
        "type": "video",
        "src": "/midia/v/d15f07816-inktanks.mp4",
-       "poster": "/catalogo/poster/d15f07816-inktanks.webp",
+       "poster": "/tecnologia/poster/d15f07816-inktanks.webp",
        "w": 960,
        "h": 532,
        "dur": 25,
@@ -386,16 +386,16 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/13fb546ad-slide23.webp",
-       "small": "/catalogo/img/13fb546ad-slide23-800.webp",
+       "src": "/tecnologia/img/13fb546ad-slide23.webp",
+       "small": "/tecnologia/img/13fb546ad-slide23-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/e00b33ac8-slide24.webp",
-       "small": "/catalogo/img/e00b33ac8-slide24-800.webp",
+       "src": "/tecnologia/img/e00b33ac8-slide24.webp",
+       "small": "/tecnologia/img/e00b33ac8-slide24-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 2"
@@ -403,7 +403,7 @@
       {
        "type": "video",
        "src": "/midia/v/2dac89c5a-dtfilm-flow.mp4",
-       "poster": "/catalogo/poster/2dac89c5a-dtfilm-flow.webp",
+       "poster": "/tecnologia/poster/2dac89c5a-dtfilm-flow.webp",
        "w": 1600,
        "h": 900,
        "dur": 101,
@@ -412,40 +412,40 @@
       },
       {
        "type": "image",
-       "src": "/catalogo/img/8f3941457-slide26.webp",
-       "small": "/catalogo/img/8f3941457-slide26-800.webp",
+       "src": "/tecnologia/img/8f3941457-slide26.webp",
+       "small": "/tecnologia/img/8f3941457-slide26-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 3"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/907e2d114-slide27.webp",
-       "small": "/catalogo/img/907e2d114-slide27-800.webp",
+       "src": "/tecnologia/img/907e2d114-slide27.webp",
+       "small": "/tecnologia/img/907e2d114-slide27-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 4"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/5d1c43740-slide28.webp",
-       "small": "/catalogo/img/5d1c43740-slide28-800.webp",
+       "src": "/tecnologia/img/5d1c43740-slide28.webp",
+       "small": "/tecnologia/img/5d1c43740-slide28-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 5"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/c6eeff013-slide29.webp",
-       "small": "/catalogo/img/c6eeff013-slide29-800.webp",
+       "src": "/tecnologia/img/c6eeff013-slide29.webp",
+       "small": "/tecnologia/img/c6eeff013-slide29-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 6"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/88856e510-slide30.webp",
-       "small": "/catalogo/img/88856e510-slide30-800.webp",
+       "src": "/tecnologia/img/88856e510-slide30.webp",
+       "small": "/tecnologia/img/88856e510-slide30-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 7"
@@ -463,7 +463,7 @@
       {
        "type": "video",
        "src": "/midia/v/c3ae650eb-ink-recirculation.mp4",
-       "poster": "/catalogo/poster/c3ae650eb-ink-recirculation.webp",
+       "poster": "/tecnologia/poster/c3ae650eb-ink-recirculation.webp",
        "w": 960,
        "h": 532,
        "dur": 40,
@@ -481,16 +481,16 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/be7fbec02-slide21.webp",
-       "small": "/catalogo/img/be7fbec02-slide21-800.webp",
+       "src": "/tecnologia/img/be7fbec02-slide21.webp",
+       "small": "/tecnologia/img/be7fbec02-slide21-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/905968973-slide22.webp",
-       "small": "/catalogo/img/905968973-slide22-800.webp",
+       "src": "/tecnologia/img/905968973-slide22.webp",
+       "small": "/tecnologia/img/905968973-slide22-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 2"
@@ -507,7 +507,7 @@
       {
        "type": "video",
        "src": "/midia/v/c28c81ada-xdi-1.mp4",
-       "poster": "/catalogo/poster/c28c81ada-xdi-1.webp",
+       "poster": "/tecnologia/poster/c28c81ada-xdi-1.webp",
        "w": 960,
        "h": 532,
        "dur": 29,
@@ -517,7 +517,7 @@
       {
        "type": "video",
        "src": "/midia/v/571939763-xdi-2.mp4",
-       "poster": "/catalogo/poster/571939763-xdi-2.webp",
+       "poster": "/tecnologia/poster/571939763-xdi-2.webp",
        "w": 1600,
        "h": 900,
        "dur": 21,
@@ -538,8 +538,8 @@
    "category": "Impressão direta no tecido, rolo a rolo",
    "summary": "Sistema rolo a rolo de etapa única: fixação e amaciante aplicados em linha, sem pré ou pós-tratamento externo do tecido.",
    "image": {
-    "src": "/catalogo/img/82e760cb3-slide42.webp",
-    "small": "/catalogo/img/82e760cb3-slide42-800.webp",
+    "src": "/tecnologia/img/82e760cb3-slide42.webp",
+    "small": "/tecnologia/img/82e760cb3-slide42-800.webp",
     "w": 1280,
     "h": 720
    },
@@ -552,7 +552,7 @@
       {
        "type": "video",
        "src": "/midia/v/7abe410a7-prestomaxplusproductvideowtitles.mp4",
-       "poster": "/catalogo/poster/7abe410a7-prestomaxplusproductvideowtitles.webp",
+       "poster": "/tecnologia/poster/7abe410a7-prestomaxplusproductvideowtitles.webp",
        "w": 1600,
        "h": 900,
        "dur": 117,
@@ -569,7 +569,7 @@
       {
        "type": "video",
        "src": "/midia/v/c90143ed6-maxtechdemo.mp4",
-       "poster": "/catalogo/poster/c90143ed6-maxtechdemo.webp",
+       "poster": "/tecnologia/poster/c90143ed6-maxtechdemo.webp",
        "w": 1600,
        "h": 900,
        "dur": 127,
@@ -588,32 +588,32 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/3e3c76d83-slide11.webp",
-       "small": "/catalogo/img/3e3c76d83-slide11-800.webp",
+       "src": "/tecnologia/img/3e3c76d83-slide11.webp",
+       "small": "/tecnologia/img/3e3c76d83-slide11-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/0229c1a69-slide12.webp",
-       "small": "/catalogo/img/0229c1a69-slide12-800.webp",
+       "src": "/tecnologia/img/0229c1a69-slide12.webp",
+       "small": "/tecnologia/img/0229c1a69-slide12-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 2"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/891bf0c38-slide13.webp",
-       "small": "/catalogo/img/891bf0c38-slide13-800.webp",
+       "src": "/tecnologia/img/891bf0c38-slide13.webp",
+       "small": "/tecnologia/img/891bf0c38-slide13-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 3"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/fed733a38-slide14.webp",
-       "small": "/catalogo/img/fed733a38-slide14-800.webp",
+       "src": "/tecnologia/img/fed733a38-slide14.webp",
+       "small": "/tecnologia/img/fed733a38-slide14-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 4"
@@ -630,7 +630,7 @@
       {
        "type": "video",
        "src": "/midia/v/c3ae650eb-ink-recirculation.mp4",
-       "poster": "/catalogo/poster/c3ae650eb-ink-recirculation.webp",
+       "poster": "/tecnologia/poster/c3ae650eb-ink-recirculation.webp",
        "w": 960,
        "h": 532,
        "dur": 40,
@@ -649,7 +649,7 @@
       {
        "type": "video",
        "src": "/midia/v/5c93d38c9-highspeedprinting.mp4",
-       "poster": "/catalogo/poster/5c93d38c9-highspeedprinting.webp",
+       "poster": "/tecnologia/poster/5c93d38c9-highspeedprinting.webp",
        "w": 1600,
        "h": 900,
        "dur": 83,
@@ -668,7 +668,7 @@
       {
        "type": "video",
        "src": "/midia/v/791ae29c7-inkreservoir.mp4",
-       "poster": "/catalogo/poster/791ae29c7-inkreservoir.webp",
+       "poster": "/tecnologia/poster/791ae29c7-inkreservoir.webp",
        "w": 1600,
        "h": 900,
        "dur": 36,
@@ -687,7 +687,7 @@
       {
        "type": "video",
        "src": "/midia/v/647acf35f-gui1.mp4",
-       "poster": "/catalogo/poster/647acf35f-gui1.webp",
+       "poster": "/tecnologia/poster/647acf35f-gui1.webp",
        "w": 1600,
        "h": 900,
        "dur": 9,
@@ -697,7 +697,7 @@
       {
        "type": "video",
        "src": "/midia/v/57af9e381-gui2.mp4",
-       "poster": "/catalogo/poster/57af9e381-gui2.webp",
+       "poster": "/tecnologia/poster/57af9e381-gui2.webp",
        "w": 1600,
        "h": 900,
        "dur": 32,
@@ -716,7 +716,7 @@
       {
        "type": "video",
        "src": "/midia/v/89a7b7d80-feeder1.mp4",
-       "poster": "/catalogo/poster/89a7b7d80-feeder1.webp",
+       "poster": "/tecnologia/poster/89a7b7d80-feeder1.webp",
        "w": 1600,
        "h": 900,
        "dur": 160,
@@ -726,7 +726,7 @@
       {
        "type": "video",
        "src": "/midia/v/6a6714a6d-feeder2.mp4",
-       "poster": "/catalogo/poster/6a6714a6d-feeder2.webp",
+       "poster": "/tecnologia/poster/6a6714a6d-feeder2.webp",
        "w": 1600,
        "h": 900,
        "dur": 29,
@@ -736,7 +736,7 @@
       {
        "type": "video",
        "src": "/midia/v/dfd4a32dd-feeder3.mp4",
-       "poster": "/catalogo/poster/dfd4a32dd-feeder3.webp",
+       "poster": "/tecnologia/poster/dfd4a32dd-feeder3.webp",
        "w": 1600,
        "h": 900,
        "dur": 111,
@@ -746,7 +746,7 @@
       {
        "type": "video",
        "src": "/midia/v/7ce203c61-feeder4.mp4",
-       "poster": "/catalogo/poster/7ce203c61-feeder4.webp",
+       "poster": "/tecnologia/poster/7ce203c61-feeder4.webp",
        "w": 1600,
        "h": 900,
        "dur": 36,
@@ -765,7 +765,7 @@
       {
        "type": "video",
        "src": "/midia/v/5c7b2b0fb-modularcuringsystem.mp4",
-       "poster": "/catalogo/poster/5c7b2b0fb-modularcuringsystem.webp",
+       "poster": "/tecnologia/poster/5c7b2b0fb-modularcuringsystem.webp",
        "w": 1600,
        "h": 900,
        "dur": 25,
@@ -784,7 +784,7 @@
       {
        "type": "video",
        "src": "/midia/v/2003059d8-airfilter.mp4",
-       "poster": "/catalogo/poster/2003059d8-airfilter.webp",
+       "poster": "/tecnologia/poster/2003059d8-airfilter.webp",
        "w": 1600,
        "h": 900,
        "dur": 12,
@@ -803,7 +803,7 @@
       {
        "type": "video",
        "src": "/midia/v/a39e21009-duosoft.mp4",
-       "poster": "/catalogo/poster/a39e21009-duosoft.webp",
+       "poster": "/tecnologia/poster/a39e21009-duosoft.webp",
        "w": 1600,
        "h": 892,
        "dur": 15,
@@ -823,7 +823,7 @@
       {
        "type": "video",
        "src": "/midia/v/7922d2268-winder1.mp4",
-       "poster": "/catalogo/poster/7922d2268-winder1.webp",
+       "poster": "/tecnologia/poster/7922d2268-winder1.webp",
        "w": 1600,
        "h": 900,
        "dur": 83,
@@ -833,7 +833,7 @@
       {
        "type": "video",
        "src": "/midia/v/d5f8ee5de-winder2.mp4",
-       "poster": "/catalogo/poster/d5f8ee5de-winder2.webp",
+       "poster": "/tecnologia/poster/d5f8ee5de-winder2.webp",
        "w": 1600,
        "h": 900,
        "dur": 38,
@@ -852,7 +852,7 @@
       {
        "type": "video",
        "src": "/midia/v/9b2e7ad35-alignmentguides.mp4",
-       "poster": "/catalogo/poster/9b2e7ad35-alignmentguides.webp",
+       "poster": "/tecnologia/poster/9b2e7ad35-alignmentguides.webp",
        "w": 1600,
        "h": 900,
        "dur": 5,
@@ -870,16 +870,16 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/1e8496177-slide3.webp",
-       "small": "/catalogo/img/1e8496177-slide3-800.webp",
+       "src": "/tecnologia/img/1e8496177-slide3.webp",
+       "small": "/tecnologia/img/1e8496177-slide3-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/1b7ae21c2-slide4.webp",
-       "small": "/catalogo/img/1b7ae21c2-slide4-800.webp",
+       "src": "/tecnologia/img/1b7ae21c2-slide4.webp",
+       "small": "/tecnologia/img/1b7ae21c2-slide4-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 2"
@@ -896,16 +896,16 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/2bc10d54e-slide5.webp",
-       "small": "/catalogo/img/2bc10d54e-slide5-800.webp",
+       "src": "/tecnologia/img/2bc10d54e-slide5.webp",
+       "small": "/tecnologia/img/2bc10d54e-slide5-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/41def96a6-slide7.webp",
-       "small": "/catalogo/img/41def96a6-slide7-800.webp",
+       "src": "/tecnologia/img/41def96a6-slide7.webp",
+       "small": "/tecnologia/img/41def96a6-slide7-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 2"
@@ -913,7 +913,7 @@
       {
        "type": "video",
        "src": "/midia/v/5c0f0d799-preciseoverprint.mp4",
-       "poster": "/catalogo/poster/5c0f0d799-preciseoverprint.webp",
+       "poster": "/tecnologia/poster/5c0f0d799-preciseoverprint.webp",
        "w": 1600,
        "h": 900,
        "dur": 109,
@@ -932,16 +932,16 @@
      "media": [
       {
        "type": "image",
-       "src": "/catalogo/img/3ccbd95e7-slide8.webp",
-       "small": "/catalogo/img/3ccbd95e7-slide8-800.webp",
+       "src": "/tecnologia/img/3ccbd95e7-slide8.webp",
+       "small": "/tecnologia/img/3ccbd95e7-slide8-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 1"
       },
       {
        "type": "image",
-       "src": "/catalogo/img/1faa7b750-slide9.webp",
-       "small": "/catalogo/img/1faa7b750-slide9-800.webp",
+       "src": "/tecnologia/img/1faa7b750-slide9.webp",
+       "small": "/tecnologia/img/1faa7b750-slide9-800.webp",
        "w": 1280,
        "h": 720,
        "title": "Imagem 2"
@@ -960,8 +960,8 @@
    "category": "Impressão direta na peça (DTG)",
    "summary": "Linha DTG para produção em massa, com carregamento automático, ajuste automático do tamanho do pallet, pré-tratamento em linha, cura inteligente e descarregamento automático.",
    "image": {
-    "src": "/catalogo/img/257a22f17-slide38.webp",
-    "small": "/catalogo/img/257a22f17-slide38-800.webp",
+    "src": "/tecnologia/img/257a22f17-slide38.webp",
+    "small": "/tecnologia/img/257a22f17-slide38-800.webp",
     "w": 1280,
     "h": 720
    },
@@ -986,7 +986,7 @@
       {
        "type": "video",
        "src": "/midia/v/85388cbb0-generalview1.mp4",
-       "poster": "/catalogo/poster/85388cbb0-generalview1.webp",
+       "poster": "/tecnologia/poster/85388cbb0-generalview1.webp",
        "w": 1600,
        "h": 900,
        "dur": 25,
@@ -996,7 +996,7 @@
       {
        "type": "video",
        "src": "/midia/v/c6eac07f7-generalview2.mp4",
-       "poster": "/catalogo/poster/c6eac07f7-generalview2.webp",
+       "poster": "/tecnologia/poster/c6eac07f7-generalview2.webp",
        "w": 1600,
        "h": 900,
        "dur": 35,
@@ -1013,7 +1013,7 @@
       {
        "type": "video",
        "src": "/midia/v/9e39bc1c3-fullprintingprocess.mp4",
-       "poster": "/catalogo/poster/9e39bc1c3-fullprintingprocess.webp",
+       "poster": "/tecnologia/poster/9e39bc1c3-fullprintingprocess.webp",
        "w": 1600,
        "h": 900,
        "dur": 126,
@@ -1030,7 +1030,7 @@
       {
        "type": "video",
        "src": "/midia/v/2b0c36884-maxtechvideo.mp4",
-       "poster": "/catalogo/poster/2b0c36884-maxtechvideo.webp",
+       "poster": "/tecnologia/poster/2b0c36884-maxtechvideo.webp",
        "w": 1280,
        "h": 720,
        "dur": 74,
@@ -1048,7 +1048,7 @@
       {
        "type": "video",
        "src": "/midia/v/c90143ed6-maxtechdemo.mp4",
-       "poster": "/catalogo/poster/c90143ed6-maxtechdemo.webp",
+       "poster": "/tecnologia/poster/c90143ed6-maxtechdemo.webp",
        "w": 1600,
        "h": 900,
        "dur": 127,
@@ -1066,7 +1066,7 @@
       {
        "type": "video",
        "src": "/midia/v/ff8b00e00-konnect1.mp4",
-       "poster": "/catalogo/poster/ff8b00e00-konnect1.webp",
+       "poster": "/tecnologia/poster/ff8b00e00-konnect1.webp",
        "w": 1102,
        "h": 516,
        "dur": 115,
@@ -1076,7 +1076,7 @@
       {
        "type": "video",
        "src": "/midia/v/0cb0bd835-konnect2.mp4",
-       "poster": "/catalogo/poster/0cb0bd835-konnect2.webp",
+       "poster": "/tecnologia/poster/0cb0bd835-konnect2.webp",
        "w": 1084,
        "h": 512,
        "dur": 139,
@@ -1086,7 +1086,7 @@
       {
        "type": "video",
        "src": "/midia/v/52a765a09-konnect3.mp4",
-       "poster": "/catalogo/poster/52a765a09-konnect3.webp",
+       "poster": "/tecnologia/poster/52a765a09-konnect3.webp",
        "w": 1100,
        "h": 618,
        "dur": 71,
@@ -1106,7 +1106,7 @@
       {
        "type": "video",
        "src": "/midia/v/45b58ed7e-discharge1.mp4",
-       "poster": "/catalogo/poster/45b58ed7e-discharge1.webp",
+       "poster": "/tecnologia/poster/45b58ed7e-discharge1.webp",
        "w": 1600,
        "h": 900,
        "dur": 25,
@@ -1116,7 +1116,7 @@
       {
        "type": "video",
        "src": "/midia/v/5eeef8003-discharge2.mp4",
-       "poster": "/catalogo/poster/5eeef8003-discharge2.webp",
+       "poster": "/tecnologia/poster/5eeef8003-discharge2.webp",
        "w": 1600,
        "h": 900,
        "dur": 4,
@@ -1135,7 +1135,7 @@
       {
        "type": "video",
        "src": "/midia/v/9d9aedc7f-smartcuring.mp4",
-       "poster": "/catalogo/poster/9d9aedc7f-smartcuring.webp",
+       "poster": "/tecnologia/poster/9d9aedc7f-smartcuring.webp",
        "w": 1600,
        "h": 900,
        "dur": 67,
@@ -1155,7 +1155,7 @@
       {
        "type": "video",
        "src": "/midia/v/ebcd6356d-autounloader1.mp4",
-       "poster": "/catalogo/poster/ebcd6356d-autounloader1.webp",
+       "poster": "/tecnologia/poster/ebcd6356d-autounloader1.webp",
        "w": 1600,
        "h": 900,
        "dur": 8,
@@ -1165,7 +1165,7 @@
       {
        "type": "video",
        "src": "/midia/v/20a55067d-autounloader2.mp4",
-       "poster": "/catalogo/poster/20a55067d-autounloader2.webp",
+       "poster": "/tecnologia/poster/20a55067d-autounloader2.webp",
        "w": 1600,
        "h": 900,
        "dur": 14,
@@ -1175,7 +1175,7 @@
       {
        "type": "video",
        "src": "/midia/v/6dbdd8856-autounloader3.mp4",
-       "poster": "/catalogo/poster/6dbdd8856-autounloader3.webp",
+       "poster": "/tecnologia/poster/6dbdd8856-autounloader3.webp",
        "w": 1600,
        "h": 900,
        "dur": 33,
@@ -1195,7 +1195,7 @@
       {
        "type": "video",
        "src": "/midia/v/58742d3de-automaticnecktagunloading.mp4",
-       "poster": "/catalogo/poster/58742d3de-automaticnecktagunloading.webp",
+       "poster": "/tecnologia/poster/58742d3de-automaticnecktagunloading.webp",
        "w": 640,
        "h": 352,
        "dur": 11,
@@ -1214,7 +1214,7 @@
       {
        "type": "video",
        "src": "/midia/v/7df291c5b-ss1.mp4",
-       "poster": "/catalogo/poster/7df291c5b-ss1.webp",
+       "poster": "/tecnologia/poster/7df291c5b-ss1.webp",
        "w": 1600,
        "h": 900,
        "dur": 18,
@@ -1224,7 +1224,7 @@
       {
        "type": "video",
        "src": "/midia/v/97be02d6e-ss2-necktag.mp4",
-       "poster": "/catalogo/poster/97be02d6e-ss2-necktag.webp",
+       "poster": "/tecnologia/poster/97be02d6e-ss2-necktag.webp",
        "w": 1600,
        "h": 900,
        "dur": 50,
@@ -1234,7 +1234,7 @@
       {
        "type": "video",
        "src": "/midia/v/3f7ca5f5b-ss3-necktaglive.mp4",
-       "poster": "/catalogo/poster/3f7ca5f5b-ss3-necktaglive.webp",
+       "poster": "/tecnologia/poster/3f7ca5f5b-ss3-necktaglive.webp",
        "w": 640,
        "h": 352,
        "dur": 7,
@@ -1244,7 +1244,7 @@
       {
        "type": "video",
        "src": "/midia/v/0345655e8-ss3-grandpallet.mp4",
-       "poster": "/catalogo/poster/0345655e8-ss3-grandpallet.webp",
+       "poster": "/tecnologia/poster/0345655e8-ss3-grandpallet.webp",
        "w": 1600,
        "h": 900,
        "dur": 13,
@@ -1254,7 +1254,7 @@
       {
        "type": "video",
        "src": "/midia/v/c2ba227be-ss4-longpallet.mp4",
-       "poster": "/catalogo/poster/c2ba227be-ss4-longpallet.webp",
+       "poster": "/tecnologia/poster/c2ba227be-ss4-longpallet.webp",
        "w": 1600,
        "h": 900,
        "dur": 21,
@@ -1274,7 +1274,7 @@
       {
        "type": "video",
        "src": "/midia/v/8dfd80e30-palletbelt.mp4",
-       "poster": "/catalogo/poster/8dfd80e30-palletbelt.webp",
+       "poster": "/tecnologia/poster/8dfd80e30-palletbelt.webp",
        "w": 1600,
        "h": 900,
        "dur": 4,
@@ -1293,7 +1293,7 @@
       {
        "type": "video",
        "src": "/midia/v/fbeedc3dc-autoloader3d.mp4",
-       "poster": "/catalogo/poster/fbeedc3dc-autoloader3d.webp",
+       "poster": "/tecnologia/poster/fbeedc3dc-autoloader3d.webp",
        "w": 1600,
        "h": 900,
        "dur": 38,
@@ -1303,7 +1303,7 @@
       {
        "type": "video",
        "src": "/midia/v/328379b7b-autoloaderlive.mp4",
-       "poster": "/catalogo/poster/328379b7b-autoloaderlive.webp",
+       "poster": "/tecnologia/poster/328379b7b-autoloaderlive.webp",
        "w": 1600,
        "h": 900,
        "dur": 10,
@@ -1323,7 +1323,7 @@
       {
        "type": "video",
        "src": "/midia/v/76940cf93-wrinkledetector.mp4",
-       "poster": "/catalogo/poster/76940cf93-wrinkledetector.webp",
+       "poster": "/tecnologia/poster/76940cf93-wrinkledetector.webp",
        "w": 1600,
        "h": 900,
        "dur": 128,
@@ -1342,7 +1342,7 @@
       {
        "type": "video",
        "src": "/midia/v/667cf831d-fixa1.mp4",
-       "poster": "/catalogo/poster/667cf831d-fixa1.webp",
+       "poster": "/tecnologia/poster/667cf831d-fixa1.webp",
        "w": 1600,
        "h": 900,
        "dur": 45,
@@ -1352,7 +1352,7 @@
       {
        "type": "video",
        "src": "/midia/v/e425ef591-fixa2.mp4",
-       "poster": "/catalogo/poster/e425ef591-fixa2.webp",
+       "poster": "/tecnologia/poster/e425ef591-fixa2.webp",
        "w": 1600,
        "h": 900,
        "dur": 10,
@@ -1372,7 +1372,7 @@
       {
        "type": "video",
        "src": "/midia/v/296d90fe9-whiteinkstorage.mp4",
-       "poster": "/catalogo/poster/296d90fe9-whiteinkstorage.webp",
+       "poster": "/tecnologia/poster/296d90fe9-whiteinkstorage.webp",
        "w": 1600,
        "h": 900,
        "dur": 16,
@@ -1391,7 +1391,7 @@
       {
        "type": "video",
        "src": "/midia/v/590c80978-whitestation3d.mp4",
-       "poster": "/catalogo/poster/590c80978-whitestation3d.webp",
+       "poster": "/tecnologia/poster/590c80978-whitestation3d.webp",
        "w": 1600,
        "h": 900,
        "dur": 33,
@@ -1401,7 +1401,7 @@
       {
        "type": "video",
        "src": "/midia/v/2b9aeafc9-whitestationlive.mp4",
-       "poster": "/catalogo/poster/2b9aeafc9-whitestationlive.webp",
+       "poster": "/tecnologia/poster/2b9aeafc9-whitestationlive.webp",
        "w": 1600,
        "h": 900,
        "dur": 5,
@@ -1421,7 +1421,7 @@
       {
        "type": "video",
        "src": "/midia/v/ae26510e0-colorinkstorage.mp4",
-       "poster": "/catalogo/poster/ae26510e0-colorinkstorage.webp",
+       "poster": "/tecnologia/poster/ae26510e0-colorinkstorage.webp",
        "w": 1600,
        "h": 900,
        "dur": 16,
@@ -1440,7 +1440,7 @@
       {
        "type": "video",
        "src": "/midia/v/ade9c7176-colorstation3d.mp4",
-       "poster": "/catalogo/poster/ade9c7176-colorstation3d.webp",
+       "poster": "/tecnologia/poster/ade9c7176-colorstation3d.webp",
        "w": 1600,
        "h": 900,
        "dur": 67,
@@ -1450,7 +1450,7 @@
       {
        "type": "video",
        "src": "/midia/v/446c2b9e4-colorstationlive.mp4",
-       "poster": "/catalogo/poster/446c2b9e4-colorstationlive.webp",
+       "poster": "/tecnologia/poster/446c2b9e4-colorstationlive.webp",
        "w": 1600,
        "h": 900,
        "dur": 11,
@@ -1470,7 +1470,7 @@
       {
        "type": "video",
        "src": "/midia/v/c3ae650eb-ink-recirculation.mp4",
-       "poster": "/catalogo/poster/c3ae650eb-ink-recirculation.webp",
+       "poster": "/tecnologia/poster/c3ae650eb-ink-recirculation.webp",
        "w": 960,
        "h": 532,
        "dur": 40,
@@ -1489,7 +1489,7 @@
       {
        "type": "video",
        "src": "/midia/v/50d4e17a9-rearfilter.mp4",
-       "poster": "/catalogo/poster/50d4e17a9-rearfilter.webp",
+       "poster": "/tecnologia/poster/50d4e17a9-rearfilter.webp",
        "w": 1600,
        "h": 900,
        "dur": 15,

@@ -15,14 +15,14 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Só /api/*, /midia/* e /catalogo/* passam pelo Worker; o resto é servido direto como arquivo estático.
-    // Em /catalogo/* o Worker só age nas páginas de equipamento e repassa os arquivos aos estáticos.
-    "run_worker_first": ["/api/*", "/midia/*", "/catalogo/*"]
+    // Só /api/*, /midia/*, /tecnologia/* passam pelo Worker; o resto é servido direto como arquivo estático.
+    // Em /tecnologia/* o Worker só age nas páginas de equipamento e repassa os arquivos aos estáticos.
+    "run_worker_first": ["/api/*", "/midia/*", "/tecnologia/*"]
   },
-  // Vídeos e PDFs do catálogo (/catalogo/). Ficam no R2 porque passam do limite de 25 MiB
-  // por arquivo dos static assets. Criar uma vez: `npx wrangler r2 bucket create fazenda-catalogo-midia`.
+  // Vídeos e PDFs da página de tecnologia (/tecnologia/). Ficam no R2 porque passam do limite de 25 MiB
+  // por arquivo dos static assets. Criar uma vez: `npx wrangler r2 bucket create fazenda-de-impressao-midia`.
   // Enviar os arquivos: `npm run midia:upload` (ver scripts/midia-upload.sh).
-  "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "fazenda-catalogo-midia" }],
+  "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "fazenda-de-impressao-midia" }],
   // Contatos dos formulários. Fonte da verdade; o e-mail é só o aviso. Esquema em migrations/:
   // aplicar com `npm run db:migrar` (produção) ou `npm run db:migrar:local` (dev) antes do deploy.
   "d1_databases": [

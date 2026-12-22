@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Envia os vídeos e PDFs do catálogo (media/v e media/doc) para o bucket R2.
+# Envia os vídeos e PDFs do site (media/v e media/doc) para o bucket R2.
 #
 #   scripts/midia-upload.sh local    # R2 simulado do `wrangler dev` (.wrangler/state)
 #   scripts/midia-upload.sh remote   # bucket de produção na Cloudflare
@@ -15,7 +15,7 @@ case "$ALVO" in
   *) echo "Uso: $0 local|remote" >&2; exit 1 ;;
 esac
 
-BUCKET=fazenda-catalogo-midia
+BUCKET=fazenda-de-impressao-midia
 cd "$(dirname "$0")/.."
 # Os comandos de R2 não leem o account_id do wrangler.jsonc: sem isto, quem tem acesso
 # a mais de uma conta Cloudflare recebe erro em modo não interativo.

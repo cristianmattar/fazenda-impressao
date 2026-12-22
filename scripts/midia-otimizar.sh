@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baixa as mídias originais do catálogo e gera as versões para a web.
+# Baixa as mídias originais do site e gera as versões para a web.
 #
 #   scripts/midia-otimizar.sh [lista-de-urls] [pasta-de-saida]
 #
@@ -7,8 +7,8 @@
 #   media/_bruto/   originais baixados (podem ser apagados depois)
 #   media/v/        vídeos H.264, no máximo 1600 px de largura e 30 fps, com faststart  → R2
 #   media/doc/      PDFs                                                              → R2
-#   media/img/      imagens WebP em 1920 e 800 px de largura                         → public/catalogo/img
-#   media/poster/   primeiro quadro útil de cada vídeo, WebP 960 px                  → public/catalogo/poster
+#   media/img/      imagens WebP em 1920 e 800 px de largura                         → public/tecnologia/img
+#   media/poster/   primeiro quadro útil de cada vídeo, WebP 960 px                  → public/tecnologia/poster
 set -uo pipefail
 export LC_ALL=C   # ponto como separador decimal no awk e no ffmpeg
 
