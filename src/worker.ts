@@ -8,6 +8,10 @@
  * O cron reenvia os avisos que falharam e apaga os contatos que passaram do prazo de retenção.
  */
 
+import site from './compartilhado/site.json';
+import seguranca from './compartilhado/seguranca.json';
+import { BASE, cabecalhoMaquina, caminho, esc, type Maquina } from '../public/tecnologia/cabecalho-maquina.js';
+
 export interface Env {
   ASSETS: Fetcher;
   RESEND_API_KEY: string;
@@ -23,8 +27,8 @@ export interface Env {
 }
 
 const VERSAO_POLITICA = '08/12/2026';
-const CONTATO_FALLBACK = 'israel.kenan@kornit.com';
-const WHATSAPP = '(11) 93382-4455';
+const CONTATO_FALLBACK = site.contato.email;
+const WHATSAPP = site.contato.whatsappExibicao;
 const RESEND_URL = 'https://api.resend.com/emails';
 const TEMPO_MINIMO_MS = 3000;
 const TAMANHO_MAXIMO_CAMPO = 500;
@@ -416,34 +420,11 @@ async function midia(request: Request, env: Env, ctx: ExecutionContext): Promise
   return resposta;
 }
 
-type ItemEquipamento = { id: string; title: string };
-type Maquina = {
-  id: string;
-  name: string;
-  tagline: string;
-  category: string;
-  summary: string;
-  overview: ItemEquipamento[];
-  features: ItemEquipamento[];
-};
-
-const SITE_URL = 'https://fazendadeimpressao.com.br';
+const SITE_URL = site.url;
 /** Página dos equipamentos. Sempre com a barra no fim. */
-const BASE_TECNOLOGIA = '/tecnologia/';
-const CABECALHOS_SEGURANCA: Record<string, string> = {
-  'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'SAMEORIGIN',
-  'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Strict-Transport-Security': 'max-age=31536000',
-};
-
-/** Mesmo ícone de play de public/tecnologia/tecnologia.js. */
-const ICONE_PLAY =
-  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
-
-const ESCAPE_HTML: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const escHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ESCAPE_HTML[c]);
+const BASE_TECNOLOGIA = `${BASE}/`;
+/** Mesma fonte do _headers dos arquivos estáticos (gerado pelo build). */
+const CABECALHOS_SEGURANCA: Record<string, string> = seguranca;
 
 let maquinasEmCache: Promise<Maquina[]> | null = null;
 function lerMaquinas(request: Request, env: Env): Promise<Maquina[]> {
@@ -500,32 +481,19 @@ async function tecnologia(request: Request, env: Env): Promise<Response> {
   const base = await env.ASSETS.fetch(new URL(BASE_TECNOLOGIA, request.url));
   if (!base.ok) return base;
 
-  const titulo = [item?.title, m.name, 'Tecnologia', 'Fazenda de Impressão'].filter(Boolean).join(' | ');
+  const titulo = [item?.title, m.name, 'Tecnologia', site.nome].filter(Boolean).join(' | ');
   const descricao = item
-    ? `${item.title} da ${m.name}: veja este recurso em vídeo e imagens na página de tecnologia da Fazenda de Impressão.`
+    ? `${item.title} da ${m.name}: veja este recurso em vídeo e imagens na página de tecnologia da ${site.nome}.`
     : `${m.summary} Veja ${m.features.length} recursos em vídeo, imagens e catálogos técnicos.`;
   // Os itens apontam para a página do equipamento: o conteúdo indexável é o mesmo.
   const canonical = `${SITE_URL}${BASE_TECNOLOGIA}${m.id}`;
-  const video = m.overview.find((o) => o.id === 'video-do-produto');
 
-  const cabecalho = `
-  <div class="wrap m-top">
-    <nav class="crumbs" aria-label="Você está em"><a href="${BASE_TECNOLOGIA}">Tecnologia</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(m.name)}</span></nav>
-    <nav class="switch" aria-label="Equipamentos">${maquinas
-      .map((x) => `<a href="${BASE_TECNOLOGIA}${x.id}"${x.id === m.id ? ' aria-current="page"' : ''}>${escHtml(x.name)}</a>`)
-      .join('')}</nav>
-  </div>
-  <header class="wrap m-head">
-    <div><p class="eyebrow">${escHtml(m.category)}</p><h1 tabindex="-1">${escHtml(m.name)}</h1><p class="m-tag">${escHtml(m.tagline)}</p></div>
-    <div class="m-side">
-      <p class="m-summary">${escHtml(m.summary)}</p>
-      ${video ? `<a class="play-link" href="${BASE_TECNOLOGIA}${m.id}/${video.id}"><span class="mat-ico">${ICONE_PLAY}</span>Assistir ao vídeo do produto</a>` : ''}
-    </div>
-  </header>
+  // Topo igual ao que o navegador monta (mesmo módulo) + lista de links para buscadores.
+  const cabecalho = `${cabecalhoMaquina(m, maquinas)}
   <div class="wrap ssr-only">
     <h2 class="sec-title">Materiais e recursos</h2>
     <ul class="ssr-list">${[...m.overview, ...m.features]
-      .map((i) => `<li><a href="${BASE_TECNOLOGIA}${m.id}/${i.id}">${escHtml(i.title)}</a></li>`)
+      .map((i) => `<li><a href="${caminho(m.id, i.id)}">${esc(i.title)}</a></li>`)
       .join('')}</ul>
   </div>`;
 

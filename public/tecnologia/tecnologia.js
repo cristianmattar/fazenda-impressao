@@ -11,7 +11,8 @@
  * clique para trocar de página sem recarregar.
  */
 
-const BASE = '/tecnologia';
+import { BASE, ICONE_PLAY, cabecalhoMaquina, caminho, esc } from './cabecalho-maquina.js';
+
 const SITE = 'Fazenda de Impressão';
 const TITULO_INICIO = `Tecnologia: impressoras Kornit por dentro | ${SITE}`;
 
@@ -20,11 +21,8 @@ const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)');
 const telaGrande = matchMedia('(min-width: 900px) and (pointer: fine)');
 
-const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ESC[c]);
-
 const ICONE = {
-  video: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>',
+  video: ICONE_PLAY,
   pdf: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
   image: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
   abrir: '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
@@ -107,14 +105,12 @@ function marcarVisto(maquina, id) {
   if (maquina === maquinaAtual) atualizarVistos();
 }
 
-const caminho = (maquina, item) => `${BASE}/${maquina}${item ? `/${item}` : ''}`;
 // Mesma ordem da página: recursos numerados primeiro, depois vídeos e materiais.
 const itensDa = (m) => [...m.features, ...m.overview];
 
 // ---------------------------------------------------------------- início
 
 async function iniciar() {
-  $$('[data-ano]').forEach((e) => (e.textContent = String(new Date().getFullYear())));
   try {
     const r = await fetch(`${BASE}/tecnologia.json`);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -272,25 +268,8 @@ function mostrarInicio() {
 
 function mostrarMaquina(m) {
   const { w, h } = m.image;
-  const video = m.overview.find((o) => o.id === 'video-do-produto');
   telas.maquina.innerHTML = `
-  <div class="wrap m-top">
-    <nav class="crumbs" aria-label="Você está em"><a href="${BASE}/">Tecnologia</a><span aria-hidden="true">/</span><span aria-current="page">${esc(m.name)}</span></nav>
-    <nav class="switch" aria-label="Equipamentos">${dados.machines
-      .map((x) => `<a href="${caminho(x.id)}"${x.id === m.id ? ' aria-current="page"' : ''}>${esc(x.name)}</a>`)
-      .join('')}</nav>
-  </div>
-  <header class="wrap m-head">
-    <div>
-      <p class="eyebrow">${esc(m.category)}</p>
-      <h1 tabindex="-1">${esc(m.name)}</h1>
-      <p class="m-tag">${esc(m.tagline)}</p>
-    </div>
-    <div class="m-side">
-      <p class="m-summary">${esc(m.summary)}</p>
-      ${video ? `<a class="play-link" href="${caminho(m.id, video.id)}"><span class="mat-ico">${ICONE.video}</span>Assistir ao vídeo do produto</a>` : ''}
-    </div>
-  </header>
+  ${cabecalhoMaquina(m, dados.machines)}
   <section class="wrap explore" aria-labelledby="t-recursos">
     <div class="explore-head">
       <div>

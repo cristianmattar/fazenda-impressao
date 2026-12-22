@@ -11,8 +11,13 @@
   "workers_dev": false,
   "preview_urls": false,
   "compatibility_date": "2026-11-01",
+  // Monta as páginas (src/paginas + componentes) e copia public/ para dist/. Roda no dev e no deploy.
+  "build": {
+    "command": "node scripts/build.mjs",
+    "watch_dir": ["src/paginas", "src/componentes", "src/compartilhado", "public"]
+  },
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     // Só /api/*, /midia/*, /tecnologia/* passam pelo Worker; o resto é servido direto como arquivo estático.

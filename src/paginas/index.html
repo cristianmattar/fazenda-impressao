@@ -1,69 +1,33 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- componente: head -->
 <title>Fazenda de Impressão | Impressão digital têxtil sob demanda</title>
 <meta name="description" content="Impressão digital têxtil sob demanda sem lote mínimo. Descreva o seu pedido, receba propostas de fazendas de impressão e escolha a melhor para a sua marca.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://fazendadeimpressao.com.br/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23243B8F'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='20' text-anchor='middle' fill='white'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="{{site.url}}/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Fazenda de Impressão">
 <meta property="og:title" content="Fazenda de Impressão | Impressão digital têxtil sob demanda">
 <meta property="og:description" content="Impressão digital têxtil sob demanda sem lote mínimo. Descreva o seu pedido, receba propostas de fazendas de impressão e escolha a melhor para a sua marca.">
-<meta property="og:url" content="https://fazendadeimpressao.com.br/">
-<meta property="og:image" content="https://fazendadeimpressao.com.br/images/og-image.jpg">
+<meta property="og:url" content="{{site.url}}/">
+<meta property="og:image" content="{{site.url}}/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Cinco pessoas vestindo camisetas e moletons com estampas digitais em verde, roxo e amarelo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="preload" href="/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format('woff2')}
-@font-face{font-family:'Work Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/work-sans-latin.woff2) format('woff2')}
-/* Layout: página editorial em papel, uma cor de acento, fotos reais, ícones de linha, linhas finas, sem cartões arredondados. */
-:root{
-  --paper:#FFFFFF;
-  --paper-2:#EDEDEB;
-  --ink:#1B1B1B;
-  --muted:#3B3B3A;
-  --soft:#5C5C5A;
-  --rule:#C6C6C3;
-  --accent:#243B8F;
-  --display:'Familjen Grotesk',system-ui,sans-serif;
-  --body:'Work Sans',system-ui,sans-serif;
-  color-scheme:light;
-}
-[hidden]{display:none!important}
+/* Só o que é da home. A base (fontes, cores, cabeçalho, rodapé, WhatsApp) está em /css/base.css. */
 html{scroll-behavior:auto}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
-*,*::before,*::after{box-sizing:border-box}
-a{color:inherit;text-decoration:none}
 a:hover{opacity:.8}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
-p{margin:0}
 .ico{width:28px;height:28px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
-.wrap{max-width:1240px;margin-inline:auto;padding-inline:24px}
-.eyebrow{font-size:16px;font-weight:600;color:var(--accent)}
 .link{font-weight:600;color:var(--accent);display:inline-block}
 .link::after{content:"\2192";margin-left:8px}
 .link:hover{text-decoration:underline;opacity:1}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:16px 28px;font-weight:600;font-size:17px;border-radius:4px;border:0;font-family:var(--body);cursor:pointer}
 .photo{border-radius:4px;width:100%;height:auto;object-fit:cover}
-
-/* nav */
-.nav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;padding-block:22px}
-.brand{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.015em}
-.nav-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;font-size:16px;font-weight:500}
-.nav-links .cta{color:var(--accent);font-weight:600}
 
 /* hero */
 .hero{padding-block:24px 48px}
@@ -177,14 +141,6 @@ legend{padding:0;margin-bottom:8px;font-size:15px;font-weight:600}
 .consent input{margin:3px 0 0;width:18px;height:18px;flex-shrink:0;accent-color:var(--accent)}
 .consent a{color:var(--accent);text-decoration:underline}
 
-/* rodapé */
-footer{background:var(--paper-2)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 56px;padding-block:40px 32px;font-size:15px;color:#4A4A48}
-.foot b{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink)}
-.foot p{max-width:340px;margin-top:6px}
-.foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px;font-weight:500;color:var(--ink);align-items:flex-start}
-.copy{padding-bottom:32px;font-size:14px;color:var(--soft)}
-
 /* faixa de integrações: abaixo de 1000px vira grade, com o rótulo na linha de cima e os nomes alinhados */
 @media (max-width:1000px){
   .partners{display:grid;grid-template-columns:repeat(6,max-content);gap:6px 28px}
@@ -195,10 +151,6 @@ footer{background:var(--paper-2)}
   .join-side{position:static}
   }
 @media (max-width:640px){
-  /* cabeçalho: só a marca; a seção "Por onde você entra" e o rodapé já levam a cada público */
-  .nav{padding-block:18px 8px}
-  .nav-links{display:none}
-  .brand{font-size:22px}
   .hero{padding-block:16px 40px}
   .hero-photo{max-height:420px}
   .partners{grid-template-columns:repeat(3,max-content);gap:6px 20px}
@@ -214,40 +166,18 @@ footer{background:var(--paper-2)}
   .panel{padding:16px}
   .tab{font-size:14px;padding:12px 4px}
   .faq-list summary{font-size:19px}
-  /* espaço para o botão do WhatsApp não cobrir o fim do rodapé */
-  .copy{padding-bottom:96px}
 }
 /* alvos de toque de pelo menos 44px em telas de toque */
 @media (pointer:coarse){
   .link,.path .link{padding-block:10px}
-  .foot nav a{padding-block:9px}
-  .nav-links a{padding-block:9px}
   .field input{padding-block:11px}
 }
-/* whatsapp flutuante */
-.wa-float{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform 160ms ease-out}
-.wa-float svg{width:30px;height:30px;fill:currentColor}
-.wa-float:hover{opacity:1}
-.wa-float:active{transform:scale(.95)}
-.wa-float:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.wa-float:hover{transform:scale(1.05)}}
-@media (min-width:641px){.wa-float{right:24px;bottom:24px;width:60px;height:60px}}
-@media print{.wa-float{display:none}}
 </style>
 </head>
 <body>
-<header class="wrap nav">
-  <a class="brand" href="#topo">Fazenda de Impressão</a>
-  <nav class="nav-links" aria-label="Principal">
-    <a href="/tecnologia/">Tecnologia</a>
-    <a href="#como">Como funciona</a>
-    <a href="#fazendas">Para fazendas</a>
-    <a href="#designers">Designers</a>
-    <a class="cta" href="#participar" data-role="marca">Encontrar minha fazenda</a>
-  </nav>
-</header>
+<!-- componente: cabecalho -->
 
-<main>
+<main id="conteudo" tabindex="-1">
 
 <section id="topo" class="wrap hero" aria-labelledby="titulo">
   <div class="hero-grid">
@@ -587,23 +517,7 @@ footer{background:var(--paper-2)}
 
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div>
-      <b>Fazenda de Impressão</b>
-      <p>Rede de fazendas de impressão digital têxtil, com tecnologia Kornit.</p>
-    </div>
-    <nav aria-label="Rodapé">
-      <a href="/tecnologia/">Tecnologia</a>
-      <a href="#como">Como funciona</a>
-      <a href="#fazendas">Para fazendas</a>
-      <a href="#designers">Designers</a>
-      <a href="#faq">Perguntas frequentes</a>
-      <a href="/privacidade">Política de privacidade</a>
-    </nav>
-  </div>
-  <div class="wrap copy">© <span data-ano>2026</span> Fazenda de Impressão. Kornit Digital Ltd, Israel.</div>
-</footer>
+<!-- componente: rodape -->
 
 <script type="application/ld+json">
 {
@@ -612,9 +526,9 @@ footer{background:var(--paper-2)}
     {
       "@type": "Organization",
       "name": "Fazenda de Impressão",
-      "url": "https://fazendadeimpressao.com.br/",
+      "url": "{{site.url}}/",
       "description": "Rede de fazendas de impressão digital têxtil sob demanda.",
-      "contactPoint": {"@type": "ContactPoint", "telephone": "+55-11-93382-4455", "contactType": "customer service", "availableLanguage": "Portuguese"}
+      "contactPoint": {"@type": "ContactPoint", "telephone": "{{site.contato.telefoneSchema}}", "contactType": "customer service", "availableLanguage": "Portuguese"}
     },
     {
       "@type": "FAQPage",
@@ -634,7 +548,6 @@ footer{background:var(--paper-2)}
 
 <script>
 (function () {
-  document.querySelectorAll('[data-ano]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
   var forms = document.querySelectorAll('form[data-panel]');
   var tabs = document.querySelectorAll('.tab');
   function setRole(role) {
@@ -646,7 +559,7 @@ footer{background:var(--paper-2)}
   });
   var inicio = Date.now();
   var erroConexao = 'Não foi possível enviar porque a conexão falhou. Verifique a sua internet e tente novamente.';
-  var erroServidor = 'Não foi possível enviar agora por um problema no servidor. Tente novamente em alguns minutos, escreva para israel.kenan@kornit.com ou fale conosco pelo WhatsApp (11) 93382-4455.';
+  var erroServidor = 'Não foi possível enviar agora por um problema no servidor. Tente novamente em alguns minutos, escreva para {{site.contato.email}} ou fale conosco pelo WhatsApp {{site.contato.whatsappExibicao}}.';
   forms.forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -681,6 +594,6 @@ footer{background:var(--paper-2)}
   });
 })();
 </script>
-<a class="wa-float" href="https://wa.me/5511933824455?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Fazenda%20de%20Impress%C3%A3o%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp" title="Conversar pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<!-- componente: whatsapp -->
 </body>
 </html>

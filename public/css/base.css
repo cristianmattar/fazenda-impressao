@@ -1,0 +1,78 @@
+/* Base de todas as páginas: fontes, cores, tipografia, cabeçalho, rodapé e WhatsApp.
+   Linguagem do site: papel branco, uma cor de acento, linhas finas, sem cartões arredondados.
+   O que é de uma página só fica no CSS dela. */
+@font-face{font-family:'Familjen Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format('woff2')}
+@font-face{font-family:'Work Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/work-sans-latin.woff2) format('woff2')}
+:root{
+  --paper:#FFFFFF;
+  --paper-2:#EDEDEB;
+  --ink:#1B1B1B;
+  --muted:#3B3B3A;
+  --soft:#5C5C5A;
+  --rule:#C6C6C3;
+  --accent:#243B8F;
+  --display:'Familjen Grotesk',system-ui,sans-serif;
+  --body:'Work Sans',system-ui,sans-serif;
+  /* Curvas fortes: as nativas do CSS são fracas demais para dar resposta imediata. */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+p{margin:0}
+main:focus{outline:none}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:24px}
+.eyebrow{font-size:16px;font-weight:600;color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:16px 28px;font-weight:600;font-size:17px;border-radius:4px;border:0;font-family:var(--body);cursor:pointer;transition:transform 160ms var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* link para pular o cabeçalho (teclado e leitores de tela) */
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--accent);color:#fff;padding:10px 16px;border-radius:4px;font-weight:600}
+.skip:focus{top:12px}
+
+/* cabeçalho */
+.nav{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 32px;padding-block:22px}
+.brand{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.015em}
+.nav-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 28px;font-size:16px;font-weight:500}
+.nav-links a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.nav-links .cta{color:var(--accent);font-weight:600}
+
+/* rodapé */
+.site-foot{background:var(--paper-2)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 56px;padding-block:40px 32px;font-size:15px;color:#4A4A48}
+.foot b{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink)}
+.foot p{max-width:340px;margin-top:6px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px;font-weight:500;color:var(--ink);align-items:flex-start}
+.foot nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+.copy{padding-bottom:32px;font-size:14px;color:var(--soft)}
+
+@media (hover:hover) and (pointer:fine){.nav-links a:hover,.foot nav a:hover{opacity:.75}}
+
+/* whatsapp flutuante */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:50;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform 160ms ease-out}
+.wa-float svg{width:30px;height:30px;fill:currentColor}
+.wa-float:hover{opacity:1}
+.wa-float:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){.wa-float:hover{transform:scale(1.05)}}
+@media (min-width:641px){.wa-float{right:24px;bottom:24px;width:60px;height:60px}}
+@media print{.wa-float{display:none}}
+
+@media (max-width:640px){
+  /* cabeçalho: só a marca; a home e o rodapé levam a cada seção */
+  .nav{padding-block:18px 8px}
+  .nav-links{display:none}
+  .brand{font-size:22px}
+  /* espaço para o botão do WhatsApp não cobrir o fim do rodapé */
+  .copy{padding-bottom:96px}
+}
+/* alvos de toque de pelo menos 44px em telas de toque */
+@media (pointer:coarse){
+  .nav-links a,.foot nav a{padding-block:9px}
+}

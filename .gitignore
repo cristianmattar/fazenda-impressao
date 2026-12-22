@@ -1,4 +1,6 @@
 node_modules/
+# Site montado pelo build (scripts/build.mjs): gerado no dev e no deploy.
+dist/
 .wrangler/
 .dev.vars
 .dev.vars.*
