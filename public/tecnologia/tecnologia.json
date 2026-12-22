@@ -118,6 +118,24 @@
      "desc": "Tecnologia de impressão patenteada da Kornit."
     },
     {
+     "id": "kornit-k-rip-preparacao-das-artes",
+     "title": "Kornit K-RIP: preparação das artes para impressão",
+     "kind": "video",
+     "media": [
+      {
+       "type": "video",
+       "src": "/midia/v/23bff63d3-k-rip.mp4",
+       "poster": "/tecnologia/poster/23bff63d3-k-rip.webp",
+       "w": 1600,
+       "h": 900,
+       "dur": 111,
+       "muted": false,
+       "title": "Kornit K-RIP: preparação das artes para impressão"
+      }
+     ],
+     "desc": "Software da Kornit que prepara as artes para impressão, com o Adobe PDF Print Engine."
+    },
+    {
      "id": "exemplos-de-aplicacoes",
      "title": "Exemplos de aplicações",
      "kind": "video",
